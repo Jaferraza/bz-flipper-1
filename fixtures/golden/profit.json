@@ -1,0 +1,627 @@
+{
+  "source": "app.profit.compute_metrics",
+  "roundingMode": "decimal.ROUND_HALF_UP, 2 places",
+  "cases": [
+    {
+      "name": "standard",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": 120.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": 50,
+        "bestSellQuantity": 40,
+        "buyVolume": 1000,
+        "sellVolume": 800,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 20.0,
+        "taxAmount": 1.2,
+        "profitPerFlip": 18.8,
+        "roiPercent": 18.8,
+        "profitPerHour": null,
+        "candidateQuantity": 40,
+        "requiredBudget": 4000.0
+      }
+    },
+    {
+      "name": "missing-sell",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": null,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": null,
+        "taxAmount": null,
+        "profitPerFlip": null,
+        "roiPercent": null,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "missing-buy",
+      "input": {
+        "buyOrderPrice": null,
+        "sellOfferPrice": 100.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": null,
+        "taxAmount": null,
+        "profitPerFlip": null,
+        "roiPercent": null,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "both-missing",
+      "input": {
+        "buyOrderPrice": null,
+        "sellOfferPrice": null,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": null,
+        "taxAmount": null,
+        "profitPerFlip": null,
+        "roiPercent": null,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "zero-buy",
+      "input": {
+        "buyOrderPrice": 0.0,
+        "sellOfferPrice": 50.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 50.0,
+        "taxAmount": 0.5,
+        "profitPerFlip": 49.5,
+        "roiPercent": null,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "zero-sell",
+      "input": {
+        "buyOrderPrice": 50.0,
+        "sellOfferPrice": 0.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": -50.0,
+        "taxAmount": 0.0,
+        "profitPerFlip": -50.0,
+        "roiPercent": -100.0,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "negative-buy",
+      "input": {
+        "buyOrderPrice": -10.0,
+        "sellOfferPrice": 50.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 60.0,
+        "taxAmount": 0.5,
+        "profitPerFlip": 59.5,
+        "roiPercent": null,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "loss",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": 90.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": -10.0,
+        "taxAmount": 0.9,
+        "profitPerFlip": -10.9,
+        "roiPercent": -10.9,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "half-up-2.675",
+      "input": {
+        "buyOrderPrice": 1.0,
+        "sellOfferPrice": 3.675,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 2.68,
+        "taxAmount": 0.04,
+        "profitPerFlip": 2.64,
+        "roiPercent": 263.83,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "half-up-1.005",
+      "input": {
+        "buyOrderPrice": 0.5,
+        "sellOfferPrice": 1.505,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 1.01,
+        "taxAmount": 0.02,
+        "profitPerFlip": 0.99,
+        "roiPercent": 197.99,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "half-up-0.125",
+      "input": {
+        "buyOrderPrice": 0.0,
+        "sellOfferPrice": 0.125,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 0.13,
+        "taxAmount": 0.0,
+        "profitPerFlip": 0.12,
+        "roiPercent": null,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "half-up-neg-2.675",
+      "input": {
+        "buyOrderPrice": 3.675,
+        "sellOfferPrice": 1.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": -2.68,
+        "taxAmount": 0.01,
+        "profitPerFlip": -2.69,
+        "roiPercent": -73.06,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "repeating-third",
+      "input": {
+        "buyOrderPrice": 3.0,
+        "sellOfferPrice": 10.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 7.0,
+        "taxAmount": 0.1,
+        "profitPerFlip": 6.9,
+        "roiPercent": 230.0,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "tiny-values",
+      "input": {
+        "buyOrderPrice": 0.001,
+        "sellOfferPrice": 0.003,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 0.0,
+        "taxAmount": 0.0,
+        "profitPerFlip": 0.0,
+        "roiPercent": 197.0,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "large-values",
+      "input": {
+        "buyOrderPrice": 12345678.9,
+        "sellOfferPrice": 12345679.99,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 1.09,
+        "taxAmount": 123456.8,
+        "profitPerFlip": -123455.71,
+        "roiPercent": -1.0,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "float-artifact",
+      "input": {
+        "buyOrderPrice": 0.1,
+        "sellOfferPrice": 0.30000000000000004,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 0.2,
+        "taxAmount": 0.0,
+        "profitPerFlip": 0.2,
+        "roiPercent": 197.0,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "int-inputs",
+      "input": {
+        "buyOrderPrice": 100,
+        "sellOfferPrice": 120,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 20.0,
+        "taxAmount": 1.2,
+        "profitPerFlip": 18.8,
+        "roiPercent": 18.8,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "qty-only-buy",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": 120.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": 25,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 20.0,
+        "taxAmount": 1.2,
+        "profitPerFlip": 18.8,
+        "roiPercent": 18.8,
+        "profitPerHour": null,
+        "candidateQuantity": 25,
+        "requiredBudget": 2500.0
+      }
+    },
+    {
+      "name": "qty-zero-disables",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": 120.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": 0,
+        "bestSellQuantity": 0,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 20.0,
+        "taxAmount": 1.2,
+        "profitPerFlip": 18.8,
+        "roiPercent": 18.8,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "qty-negative-disables",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": 120.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": -5,
+        "bestSellQuantity": 10,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 20.0,
+        "taxAmount": 1.2,
+        "profitPerFlip": 18.8,
+        "roiPercent": 18.8,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "heuristic-on",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": 120.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": 500,
+        "sellVolume": 200,
+        "enableHeuristicProfitPerHour": true,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 20.0,
+        "taxAmount": 1.2,
+        "profitPerFlip": 18.8,
+        "roiPercent": 18.8,
+        "profitPerHour": 3760.0,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "heuristic-window-2h",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": 120.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": 500,
+        "sellVolume": 200,
+        "enableHeuristicProfitPerHour": true,
+        "heuristicVolumeWindowHours": 2.0
+      },
+      "expected": {
+        "spread": 20.0,
+        "taxAmount": 1.2,
+        "profitPerFlip": 18.8,
+        "roiPercent": 18.8,
+        "profitPerHour": 1880.0,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "heuristic-zero-window",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": 120.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": 500,
+        "sellVolume": 200,
+        "enableHeuristicProfitPerHour": true,
+        "heuristicVolumeWindowHours": 0.0
+      },
+      "expected": {
+        "spread": 20.0,
+        "taxAmount": 1.2,
+        "profitPerFlip": 18.8,
+        "roiPercent": 18.8,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "heuristic-missing-volumes",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": 120.0,
+        "taxRate": 0.01,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": true,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 20.0,
+        "taxAmount": 1.2,
+        "profitPerFlip": 18.8,
+        "roiPercent": 18.8,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "tax-0",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": 120.0,
+        "taxRate": 0.0,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 20.0,
+        "taxAmount": 0.0,
+        "profitPerFlip": 20.0,
+        "roiPercent": 20.0,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "tax-0.05",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": 120.0,
+        "taxRate": 0.05,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 20.0,
+        "taxAmount": 6.0,
+        "profitPerFlip": 14.0,
+        "roiPercent": 14.0,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    },
+    {
+      "name": "tax-0.0125",
+      "input": {
+        "buyOrderPrice": 100.0,
+        "sellOfferPrice": 120.0,
+        "taxRate": 0.0125,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "enableHeuristicProfitPerHour": false,
+        "heuristicVolumeWindowHours": 1.0
+      },
+      "expected": {
+        "spread": 20.0,
+        "taxAmount": 1.5,
+        "profitPerFlip": 18.5,
+        "roiPercent": 18.5,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null
+      }
+    }
+  ]
+}

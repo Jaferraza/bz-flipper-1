@@ -1,0 +1,225 @@
+{
+  "source": "app.bazaar_adapter.extract_best_order_book",
+  "cases": [
+    {
+      "name": "max-buy-min-sell-not-index-0",
+      "buyTopEntries": [
+        {
+          "price": 1200.0,
+          "quantity": 32,
+          "orderCount": 2
+        },
+        {
+          "price": 1250.0,
+          "quantity": 64,
+          "orderCount": 5
+        }
+      ],
+      "sellTopEntries": [
+        {
+          "price": 1500.0,
+          "quantity": 100,
+          "orderCount": 3
+        },
+        {
+          "price": 1450.0,
+          "quantity": 128,
+          "orderCount": 6
+        }
+      ],
+      "expected": {
+        "bestBuyPrice": 1250.0,
+        "bestBuyQuantity": 64,
+        "bestSellPrice": 1450.0,
+        "bestSellQuantity": 128
+      }
+    },
+    {
+      "name": "single-entry-each",
+      "buyTopEntries": [
+        {
+          "price": 500.0,
+          "quantity": 100
+        }
+      ],
+      "sellTopEntries": [
+        {
+          "price": 600.0,
+          "quantity": 80
+        }
+      ],
+      "expected": {
+        "bestBuyPrice": 500.0,
+        "bestBuyQuantity": 100,
+        "bestSellPrice": 600.0,
+        "bestSellQuantity": 80
+      }
+    },
+    {
+      "name": "empty-buy-side",
+      "buyTopEntries": [],
+      "sellTopEntries": [
+        {
+          "price": 10.0,
+          "quantity": 5
+        }
+      ],
+      "expected": {
+        "bestBuyPrice": null,
+        "bestBuyQuantity": null,
+        "bestSellPrice": 10.0,
+        "bestSellQuantity": 5
+      }
+    },
+    {
+      "name": "both-sides-empty",
+      "buyTopEntries": [],
+      "sellTopEntries": [],
+      "expected": {
+        "bestBuyPrice": null,
+        "bestBuyQuantity": null,
+        "bestSellPrice": null,
+        "bestSellQuantity": null
+      }
+    },
+    {
+      "name": "entry-without-price-key",
+      "buyTopEntries": [
+        {
+          "quantity": 5
+        },
+        {
+          "price": 42.0,
+          "quantity": 7
+        }
+      ],
+      "sellTopEntries": [
+        {
+          "orderCount": 1
+        },
+        {
+          "price": 88.5,
+          "quantity": 9
+        }
+      ],
+      "expected": {
+        "bestBuyPrice": 42.0,
+        "bestBuyQuantity": 7,
+        "bestSellPrice": 88.5,
+        "bestSellQuantity": 9
+      }
+    },
+    {
+      "name": "null-price-filtered",
+      "buyTopEntries": [
+        {
+          "price": null,
+          "quantity": 3
+        },
+        {
+          "price": 77.0,
+          "quantity": 4
+        }
+      ],
+      "sellTopEntries": [
+        {
+          "price": null,
+          "quantity": 3
+        },
+        {
+          "price": 99.0,
+          "quantity": 4
+        }
+      ],
+      "expected": {
+        "bestBuyPrice": 77.0,
+        "bestBuyQuantity": 4,
+        "bestSellPrice": 99.0,
+        "bestSellQuantity": 4
+      }
+    },
+    {
+      "name": "quantity-missing-or-null",
+      "buyTopEntries": [
+        {
+          "price": 20.0
+        }
+      ],
+      "sellTopEntries": [
+        {
+          "price": 30.0,
+          "quantity": null
+        }
+      ],
+      "expected": {
+        "bestBuyPrice": 20.0,
+        "bestBuyQuantity": null,
+        "bestSellPrice": 30.0,
+        "bestSellQuantity": null
+      }
+    },
+    {
+      "name": "zero-prices",
+      "buyTopEntries": [
+        {
+          "price": 0.0,
+          "quantity": 10
+        }
+      ],
+      "sellTopEntries": [
+        {
+          "price": 0.0,
+          "quantity": 10
+        }
+      ],
+      "expected": {
+        "bestBuyPrice": 0.0,
+        "bestBuyQuantity": 10,
+        "bestSellPrice": 0.0,
+        "bestSellQuantity": 10
+      }
+    },
+    {
+      "name": "negative-buy-price",
+      "buyTopEntries": [
+        {
+          "price": -5.0,
+          "quantity": 10
+        }
+      ],
+      "sellTopEntries": [
+        {
+          "price": 10.0,
+          "quantity": 10
+        }
+      ],
+      "expected": {
+        "bestBuyPrice": -5.0,
+        "bestBuyQuantity": 10,
+        "bestSellPrice": 10.0,
+        "bestSellQuantity": 10
+      }
+    },
+    {
+      "name": "int-prices",
+      "buyTopEntries": [
+        {
+          "price": 10,
+          "quantity": 2
+        }
+      ],
+      "sellTopEntries": [
+        {
+          "price": 15,
+          "quantity": 3
+        }
+      ],
+      "expected": {
+        "bestBuyPrice": 10.0,
+        "bestBuyQuantity": 2,
+        "bestSellPrice": 15.0,
+        "bestSellQuantity": 3
+      }
+    }
+  ]
+}

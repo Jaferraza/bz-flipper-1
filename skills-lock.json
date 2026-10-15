@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "skills": {
+    "verification": {
+      "source": "aurite-ai/agent-verifier",
+      "sourceType": "github",
+      "skillPath": "skills/verification/SKILL.md",
+      "computedHash": "90f7136725d34a7373d8a556c8a5520fab263752f93b4678b87bcdcce5abee89"
+    },
+    "verify-language": {
+      "source": "aurite-ai/agent-verifier",
+      "sourceType": "github",
+      "skillPath": "skills/verify-language/SKILL.md",
+      "computedHash": "cde35820a5a4fcfa5603a768c1bcc250c338c8c8b40084e78e5d875bfecba98b"
+    },
+    "verify-patterns": {
+      "source": "aurite-ai/agent-verifier",
+      "sourceType": "github",
+      "skillPath": "skills/verify-patterns/SKILL.md",
+      "computedHash": "0dffb9f86965f5ace698d8fdc655e45736ae987302871b81d5730d957b631d23"
+    },
+    "verify-quality": {
+      "source": "aurite-ai/agent-verifier",
+      "sourceType": "github",
+      "skillPath": "skills/verify-quality/SKILL.md",
+      "computedHash": "304252d330d52deefc2102a1eaeb36ee51d0715e36177e373c3ebf3e55b74b1a"
+    },
+    "verify-security": {
+      "source": "aurite-ai/agent-verifier",
+      "sourceType": "github",
+      "skillPath": "skills/verify-security/SKILL.md",
+      "computedHash": "9026c0c722eecb96d25391398936dac0f048712eda491c795b4c6d975fbc7b8f"
+    }
+  }
+}

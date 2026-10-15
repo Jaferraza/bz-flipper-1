@@ -1,0 +1,530 @@
+{
+  "source": "app.services.DashboardService.get_history_series",
+  "cases": [
+    {
+      "itemId": "ENCHANTED_DIAMOND",
+      "window": "last",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 1250.0,
+          "sellOfferPrice": 1450.0,
+          "buyVolume": 15000,
+          "sellVolume": 12500,
+          "profitPerFlip": 185.5,
+          "roiPercent": 14.84
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_DIAMOND",
+      "window": "1h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 1250.0,
+          "sellOfferPrice": 1450.0,
+          "buyVolume": 15000,
+          "sellVolume": 12500,
+          "profitPerFlip": 185.5,
+          "roiPercent": 14.84
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_DIAMOND",
+      "window": "24h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 1250.0,
+          "sellOfferPrice": 1450.0,
+          "buyVolume": 15000,
+          "sellVolume": 12500,
+          "profitPerFlip": 185.5,
+          "roiPercent": 14.84
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_DIAMOND",
+      "window": "7d",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 1250.0,
+          "sellOfferPrice": 1450.0,
+          "buyVolume": 15000,
+          "sellVolume": 12500,
+          "profitPerFlip": 185.5,
+          "roiPercent": 14.84
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_DIAMOND",
+      "window": "bogus",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 1250.0,
+          "sellOfferPrice": 1450.0,
+          "buyVolume": 15000,
+          "sellVolume": 12500,
+          "profitPerFlip": 185.5,
+          "roiPercent": 14.84
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_IRON",
+      "window": "last",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 500.0,
+          "sellOfferPrice": 600.0,
+          "buyVolume": 5000,
+          "sellVolume": 4200,
+          "profitPerFlip": 94.0,
+          "roiPercent": 18.8
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_IRON",
+      "window": "1h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 500.0,
+          "sellOfferPrice": 600.0,
+          "buyVolume": 5000,
+          "sellVolume": 4200,
+          "profitPerFlip": 94.0,
+          "roiPercent": 18.8
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_IRON",
+      "window": "24h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 500.0,
+          "sellOfferPrice": 600.0,
+          "buyVolume": 5000,
+          "sellVolume": 4200,
+          "profitPerFlip": 94.0,
+          "roiPercent": 18.8
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_IRON",
+      "window": "7d",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 500.0,
+          "sellOfferPrice": 600.0,
+          "buyVolume": 5000,
+          "sellVolume": 4200,
+          "profitPerFlip": 94.0,
+          "roiPercent": 18.8
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_IRON",
+      "window": "bogus",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 500.0,
+          "sellOfferPrice": 600.0,
+          "buyVolume": 5000,
+          "sellVolume": 4200,
+          "profitPerFlip": 94.0,
+          "roiPercent": 18.8
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_EMERALD",
+      "window": "last",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 800.0,
+          "sellOfferPrice": 950.0,
+          "buyVolume": 3000,
+          "sellVolume": 2800,
+          "profitPerFlip": 140.5,
+          "roiPercent": 17.56
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_EMERALD",
+      "window": "1h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 800.0,
+          "sellOfferPrice": 950.0,
+          "buyVolume": 3000,
+          "sellVolume": 2800,
+          "profitPerFlip": 140.5,
+          "roiPercent": 17.56
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_EMERALD",
+      "window": "24h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 800.0,
+          "sellOfferPrice": 950.0,
+          "buyVolume": 3000,
+          "sellVolume": 2800,
+          "profitPerFlip": 140.5,
+          "roiPercent": 17.56
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_EMERALD",
+      "window": "7d",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 800.0,
+          "sellOfferPrice": 950.0,
+          "buyVolume": 3000,
+          "sellVolume": 2800,
+          "profitPerFlip": 140.5,
+          "roiPercent": 17.56
+        }
+      ]
+    },
+    {
+      "itemId": "ENCHANTED_EMERALD",
+      "window": "bogus",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 800.0,
+          "sellOfferPrice": 950.0,
+          "buyVolume": 3000,
+          "sellVolume": 2800,
+          "profitPerFlip": 140.5,
+          "roiPercent": 17.56
+        }
+      ]
+    },
+    {
+      "itemId": "SUPER_COMPACTOR_3000",
+      "window": "last",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 350000.0,
+          "sellOfferPrice": 420000.0,
+          "buyVolume": 120,
+          "sellVolume": 95,
+          "profitPerFlip": 65800.0,
+          "roiPercent": 18.8
+        }
+      ]
+    },
+    {
+      "itemId": "SUPER_COMPACTOR_3000",
+      "window": "1h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 350000.0,
+          "sellOfferPrice": 420000.0,
+          "buyVolume": 120,
+          "sellVolume": 95,
+          "profitPerFlip": 65800.0,
+          "roiPercent": 18.8
+        }
+      ]
+    },
+    {
+      "itemId": "SUPER_COMPACTOR_3000",
+      "window": "24h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 350000.0,
+          "sellOfferPrice": 420000.0,
+          "buyVolume": 120,
+          "sellVolume": 95,
+          "profitPerFlip": 65800.0,
+          "roiPercent": 18.8
+        }
+      ]
+    },
+    {
+      "itemId": "SUPER_COMPACTOR_3000",
+      "window": "7d",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 350000.0,
+          "sellOfferPrice": 420000.0,
+          "buyVolume": 120,
+          "sellVolume": 95,
+          "profitPerFlip": 65800.0,
+          "roiPercent": 18.8
+        }
+      ]
+    },
+    {
+      "itemId": "SUPER_COMPACTOR_3000",
+      "window": "bogus",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 350000.0,
+          "sellOfferPrice": 420000.0,
+          "buyVolume": 120,
+          "sellVolume": 95,
+          "profitPerFlip": 65800.0,
+          "roiPercent": 18.8
+        }
+      ]
+    },
+    {
+      "itemId": "REVENANT_FLESH",
+      "window": "last",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 2.0,
+          "sellOfferPrice": 3.5,
+          "buyVolume": 250000,
+          "sellVolume": 180000,
+          "profitPerFlip": 1.47,
+          "roiPercent": 73.25
+        }
+      ]
+    },
+    {
+      "itemId": "REVENANT_FLESH",
+      "window": "1h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 2.0,
+          "sellOfferPrice": 3.5,
+          "buyVolume": 250000,
+          "sellVolume": 180000,
+          "profitPerFlip": 1.47,
+          "roiPercent": 73.25
+        }
+      ]
+    },
+    {
+      "itemId": "REVENANT_FLESH",
+      "window": "24h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 2.0,
+          "sellOfferPrice": 3.5,
+          "buyVolume": 250000,
+          "sellVolume": 180000,
+          "profitPerFlip": 1.47,
+          "roiPercent": 73.25
+        }
+      ]
+    },
+    {
+      "itemId": "REVENANT_FLESH",
+      "window": "7d",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 2.0,
+          "sellOfferPrice": 3.5,
+          "buyVolume": 250000,
+          "sellVolume": 180000,
+          "profitPerFlip": 1.47,
+          "roiPercent": 73.25
+        }
+      ]
+    },
+    {
+      "itemId": "REVENANT_FLESH",
+      "window": "bogus",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 2.0,
+          "sellOfferPrice": 3.5,
+          "buyVolume": 250000,
+          "sellVolume": 180000,
+          "profitPerFlip": 1.47,
+          "roiPercent": 73.25
+        }
+      ]
+    },
+    {
+      "itemId": "UNPROFITABLE_ITEM",
+      "window": "last",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 100.0,
+          "sellOfferPrice": 100.0,
+          "buyVolume": 500,
+          "sellVolume": 400,
+          "profitPerFlip": -1.0,
+          "roiPercent": -1.0
+        }
+      ]
+    },
+    {
+      "itemId": "UNPROFITABLE_ITEM",
+      "window": "1h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 100.0,
+          "sellOfferPrice": 100.0,
+          "buyVolume": 500,
+          "sellVolume": 400,
+          "profitPerFlip": -1.0,
+          "roiPercent": -1.0
+        }
+      ]
+    },
+    {
+      "itemId": "UNPROFITABLE_ITEM",
+      "window": "24h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 100.0,
+          "sellOfferPrice": 100.0,
+          "buyVolume": 500,
+          "sellVolume": 400,
+          "profitPerFlip": -1.0,
+          "roiPercent": -1.0
+        }
+      ]
+    },
+    {
+      "itemId": "UNPROFITABLE_ITEM",
+      "window": "7d",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 100.0,
+          "sellOfferPrice": 100.0,
+          "buyVolume": 500,
+          "sellVolume": 400,
+          "profitPerFlip": -1.0,
+          "roiPercent": -1.0
+        }
+      ]
+    },
+    {
+      "itemId": "UNPROFITABLE_ITEM",
+      "window": "bogus",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 100.0,
+          "sellOfferPrice": 100.0,
+          "buyVolume": 500,
+          "sellVolume": 400,
+          "profitPerFlip": -1.0,
+          "roiPercent": -1.0
+        }
+      ]
+    },
+    {
+      "itemId": "MISSING_SIDE_ITEM",
+      "window": "last",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 50.0,
+          "sellOfferPrice": null,
+          "buyVolume": 100,
+          "sellVolume": 0,
+          "profitPerFlip": null,
+          "roiPercent": null
+        }
+      ]
+    },
+    {
+      "itemId": "MISSING_SIDE_ITEM",
+      "window": "1h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 50.0,
+          "sellOfferPrice": null,
+          "buyVolume": 100,
+          "sellVolume": 0,
+          "profitPerFlip": null,
+          "roiPercent": null
+        }
+      ]
+    },
+    {
+      "itemId": "MISSING_SIDE_ITEM",
+      "window": "24h",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 50.0,
+          "sellOfferPrice": null,
+          "buyVolume": 100,
+          "sellVolume": 0,
+          "profitPerFlip": null,
+          "roiPercent": null
+        }
+      ]
+    },
+    {
+      "itemId": "MISSING_SIDE_ITEM",
+      "window": "7d",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 50.0,
+          "sellOfferPrice": null,
+          "buyVolume": 100,
+          "sellVolume": 0,
+          "profitPerFlip": null,
+          "roiPercent": null
+        }
+      ]
+    },
+    {
+      "itemId": "MISSING_SIDE_ITEM",
+      "window": "bogus",
+      "expected": [
+        {
+          "capturedAt": 1791720000,
+          "buyOrderPrice": 50.0,
+          "sellOfferPrice": null,
+          "buyVolume": 100,
+          "sellVolume": 0,
+          "profitPerFlip": null,
+          "roiPercent": null
+        }
+      ]
+    }
+  ]
+}

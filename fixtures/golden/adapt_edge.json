@@ -1,0 +1,329 @@
+{
+  "source": "app.bazaar_adapter.adapt_bazaar_item",
+  "fetchedAt": "2026-10-11T12:00:00+00:00",
+  "taxRate": 0.01,
+  "cases": [
+    {
+      "input": {
+        "success": true,
+        "itemId": "missing_both_sides",
+        "buyTopEntries": [],
+        "sellTopEntries": [],
+        "buyVolume": 10,
+        "sellVolume": 20,
+        "weeklyAveragePrice": null
+      },
+      "expected": {
+        "itemId": "missing_both_sides",
+        "displayName": "Missing Both Sides",
+        "buyOrderPrice": null,
+        "sellOfferPrice": null,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": 10,
+        "sellVolume": 20,
+        "weeklyAveragePrice": null,
+        "spread": null,
+        "taxAmount": null,
+        "profitPerFlip": null,
+        "roiPercent": null,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null,
+        "stateHash": "b0d837b875e5ae877ef0c9567120b9a826f1d8f6858684ca05e737327331da9d",
+        "lastUpdated": "2026-10-11T12:00:00+00:00",
+        "stale": false
+      }
+    },
+    {
+      "input": {
+        "success": true,
+        "itemId": "zero_buy_price",
+        "buyTopEntries": [
+          {
+            "price": 0.0,
+            "quantity": 5
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": 100.0,
+            "quantity": 5
+          }
+        ],
+        "buyVolume": 1,
+        "sellVolume": 1,
+        "weeklyAveragePrice": 50.0
+      },
+      "expected": {
+        "itemId": "zero_buy_price",
+        "displayName": "Zero Buy Price",
+        "buyOrderPrice": 0.0,
+        "sellOfferPrice": 100.0,
+        "bestBuyQuantity": 5,
+        "bestSellQuantity": 5,
+        "buyVolume": 1,
+        "sellVolume": 1,
+        "weeklyAveragePrice": 50.0,
+        "spread": 100.0,
+        "taxAmount": 1.0,
+        "profitPerFlip": 99.0,
+        "roiPercent": null,
+        "profitPerHour": null,
+        "candidateQuantity": 5,
+        "requiredBudget": 0.0,
+        "stateHash": "c5951490ee592c45b360861ca8f789820f69ed83b98e95144d16724338c043e0",
+        "lastUpdated": "2026-10-11T12:00:00+00:00",
+        "stale": false
+      }
+    },
+    {
+      "input": {
+        "success": true,
+        "itemId": "no_volumes",
+        "buyTopEntries": [
+          {
+            "price": 5.0
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": 9.0
+          }
+        ]
+      },
+      "expected": {
+        "itemId": "no_volumes",
+        "displayName": "No Volumes",
+        "buyOrderPrice": 5.0,
+        "sellOfferPrice": 9.0,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "weeklyAveragePrice": null,
+        "spread": 4.0,
+        "taxAmount": 0.09,
+        "profitPerFlip": 3.91,
+        "roiPercent": 78.2,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null,
+        "stateHash": "d1a465c9083a606de2d15925eecc2151653e9eeec39cadf239d4c4054669252a",
+        "lastUpdated": "2026-10-11T12:00:00+00:00",
+        "stale": false
+      }
+    },
+    {
+      "input": {
+        "success": true,
+        "itemId": "null_quantities",
+        "buyTopEntries": [
+          {
+            "price": 5.0,
+            "quantity": null
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": 9.0,
+            "quantity": null
+          }
+        ]
+      },
+      "expected": {
+        "itemId": "null_quantities",
+        "displayName": "Null Quantities",
+        "buyOrderPrice": 5.0,
+        "sellOfferPrice": 9.0,
+        "bestBuyQuantity": null,
+        "bestSellQuantity": null,
+        "buyVolume": null,
+        "sellVolume": null,
+        "weeklyAveragePrice": null,
+        "spread": 4.0,
+        "taxAmount": 0.09,
+        "profitPerFlip": 3.91,
+        "roiPercent": 78.2,
+        "profitPerHour": null,
+        "candidateQuantity": null,
+        "requiredBudget": null,
+        "stateHash": "7aea8959bd2a67658f3a7889c170a28d22e4529d9bd65311d226c97955ea08c8",
+        "lastUpdated": "2026-10-11T12:00:00+00:00",
+        "stale": false
+      }
+    },
+    {
+      "input": {
+        "success": true,
+        "itemId": "string_numbers",
+        "buyTopEntries": [
+          {
+            "price": "5.5",
+            "quantity": "3"
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": "9.5",
+            "quantity": "4"
+          }
+        ],
+        "buyVolume": "10",
+        "sellVolume": "20",
+        "weeklyAveragePrice": "7.5"
+      },
+      "expected": {
+        "itemId": "string_numbers",
+        "displayName": "String Numbers",
+        "buyOrderPrice": 5.5,
+        "sellOfferPrice": 9.5,
+        "bestBuyQuantity": 3,
+        "bestSellQuantity": 4,
+        "buyVolume": 10,
+        "sellVolume": 20,
+        "weeklyAveragePrice": 7.5,
+        "spread": 4.0,
+        "taxAmount": 0.1,
+        "profitPerFlip": 3.91,
+        "roiPercent": 71.0,
+        "profitPerHour": null,
+        "candidateQuantity": 3,
+        "requiredBudget": 16.5,
+        "stateHash": "624fa1af4ba272b7bac79bd1b62490946f6d8040bc85feff08291c5912860bf3",
+        "lastUpdated": "2026-10-11T12:00:00+00:00",
+        "stale": false
+      }
+    },
+    {
+      "input": {
+        "success": true,
+        "itemId": "extra_unknown_fields",
+        "buyTopEntries": [
+          {
+            "price": 1.0,
+            "quantity": 1,
+            "orderCount": 1,
+            "extra": "x"
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": 2.0,
+            "quantity": 2,
+            "orderCount": 1,
+            "extra": "y"
+          }
+        ],
+        "buyVolume": 1,
+        "sellVolume": 1,
+        "weeklyAveragePrice": 1.5,
+        "unknown": {
+          "a": 1
+        }
+      },
+      "expected": {
+        "itemId": "extra_unknown_fields",
+        "displayName": "Extra Unknown Fields",
+        "buyOrderPrice": 1.0,
+        "sellOfferPrice": 2.0,
+        "bestBuyQuantity": 1,
+        "bestSellQuantity": 2,
+        "buyVolume": 1,
+        "sellVolume": 1,
+        "weeklyAveragePrice": 1.5,
+        "spread": 1.0,
+        "taxAmount": 0.02,
+        "profitPerFlip": 0.98,
+        "roiPercent": 98.0,
+        "profitPerHour": null,
+        "candidateQuantity": 1,
+        "requiredBudget": 1.0,
+        "stateHash": "a051edc93fd8e32697c131603dd25573f48aa0bcb20563e10d00fb4cf099c327",
+        "lastUpdated": "2026-10-11T12:00:00+00:00",
+        "stale": false
+      }
+    },
+    {
+      "input": {
+        "success": true,
+        "itemId": "missing_item_id_field",
+        "buyTopEntries": [
+          {
+            "price": 3.0,
+            "quantity": 1
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": 4.0,
+            "quantity": 1
+          }
+        ]
+      },
+      "expected": {
+        "itemId": "missing_item_id_field",
+        "displayName": "Missing Item Id Field",
+        "buyOrderPrice": 3.0,
+        "sellOfferPrice": 4.0,
+        "bestBuyQuantity": 1,
+        "bestSellQuantity": 1,
+        "buyVolume": null,
+        "sellVolume": null,
+        "weeklyAveragePrice": null,
+        "spread": 1.0,
+        "taxAmount": 0.04,
+        "profitPerFlip": 0.96,
+        "roiPercent": 32.0,
+        "profitPerHour": null,
+        "candidateQuantity": 1,
+        "requiredBudget": 3.0,
+        "stateHash": "61a6a77e62e9ce987f2ce7f0e67072acd934a4e6d864bca9581c34356ea26b6d",
+        "lastUpdated": "2026-10-11T12:00:00+00:00",
+        "stale": false
+      }
+    },
+    {
+      "input": {
+        "success": true,
+        "itemId": "uppercase_like_tests",
+        "buyTopEntries": [
+          {
+            "price": 1200.0,
+            "quantity": 64
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": 1450.0,
+            "quantity": 64
+          }
+        ],
+        "buyVolume": 15000,
+        "sellVolume": 12000,
+        "weeklyAveragePrice": 1300.0
+      },
+      "expected": {
+        "itemId": "uppercase_like_tests",
+        "displayName": "Uppercase Like Tests",
+        "buyOrderPrice": 1200.0,
+        "sellOfferPrice": 1450.0,
+        "bestBuyQuantity": 64,
+        "bestSellQuantity": 64,
+        "buyVolume": 15000,
+        "sellVolume": 12000,
+        "weeklyAveragePrice": 1300.0,
+        "spread": 250.0,
+        "taxAmount": 14.5,
+        "profitPerFlip": 235.5,
+        "roiPercent": 19.63,
+        "profitPerHour": null,
+        "candidateQuantity": 64,
+        "requiredBudget": 76800.0,
+        "stateHash": "f18d258e02bf71d4179d4616822e8296d505c8135ba1e20347e6f778b68ceb3e",
+        "lastUpdated": "2026-10-11T12:00:00+00:00",
+        "stale": false
+      }
+    }
+  ]
+}

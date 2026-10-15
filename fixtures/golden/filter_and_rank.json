@@ -1,0 +1,335 @@
+{
+  "filterSource": "app.profit.is_good_buy_suggestion",
+  "rankSource": "app.profit.rank_items",
+  "items": [
+    {
+      "itemId": "profitable",
+      "displayName": "Profitable",
+      "buyOrderPrice": 100.0,
+      "sellOfferPrice": 150.0,
+      "bestBuyQuantity": null,
+      "bestSellQuantity": null,
+      "buyVolume": 500,
+      "sellVolume": 500,
+      "weeklyAveragePrice": null,
+      "spread": null,
+      "taxAmount": null,
+      "profitPerFlip": 48.5,
+      "roiPercent": null,
+      "profitPerHour": null,
+      "candidateQuantity": null,
+      "requiredBudget": 2000.0,
+      "stateHash": "",
+      "lastUpdated": "",
+      "stale": false
+    },
+    {
+      "itemId": "unprofitable",
+      "displayName": "Unprofitable",
+      "buyOrderPrice": 10.0,
+      "sellOfferPrice": 10.0,
+      "bestBuyQuantity": null,
+      "bestSellQuantity": null,
+      "buyVolume": 100,
+      "sellVolume": 100,
+      "weeklyAveragePrice": null,
+      "spread": null,
+      "taxAmount": null,
+      "profitPerFlip": -0.1,
+      "roiPercent": null,
+      "profitPerHour": null,
+      "candidateQuantity": null,
+      "requiredBudget": null,
+      "stateHash": "",
+      "lastUpdated": "",
+      "stale": false
+    },
+    {
+      "itemId": "no_buy",
+      "displayName": "No Buy",
+      "buyOrderPrice": null,
+      "sellOfferPrice": 50.0,
+      "bestBuyQuantity": null,
+      "bestSellQuantity": null,
+      "buyVolume": 100,
+      "sellVolume": 100,
+      "weeklyAveragePrice": null,
+      "spread": null,
+      "taxAmount": null,
+      "profitPerFlip": 10.0,
+      "roiPercent": null,
+      "profitPerHour": null,
+      "candidateQuantity": null,
+      "requiredBudget": null,
+      "stateHash": "",
+      "lastUpdated": "",
+      "stale": false
+    },
+    {
+      "itemId": "zero_profit",
+      "displayName": "Zero Profit",
+      "buyOrderPrice": 10.0,
+      "sellOfferPrice": 10.0,
+      "bestBuyQuantity": null,
+      "bestSellQuantity": null,
+      "buyVolume": 100,
+      "sellVolume": 100,
+      "weeklyAveragePrice": null,
+      "spread": null,
+      "taxAmount": null,
+      "profitPerFlip": 0.0,
+      "roiPercent": null,
+      "profitPerHour": null,
+      "candidateQuantity": null,
+      "requiredBudget": null,
+      "stateHash": "",
+      "lastUpdated": "",
+      "stale": false
+    },
+    {
+      "itemId": "no_budget",
+      "displayName": "No Budget",
+      "buyOrderPrice": 10.0,
+      "sellOfferPrice": 20.0,
+      "bestBuyQuantity": null,
+      "bestSellQuantity": null,
+      "buyVolume": 1,
+      "sellVolume": 1,
+      "weeklyAveragePrice": null,
+      "spread": null,
+      "taxAmount": null,
+      "profitPerFlip": 9.0,
+      "roiPercent": null,
+      "profitPerHour": null,
+      "candidateQuantity": null,
+      "requiredBudget": null,
+      "stateHash": "",
+      "lastUpdated": "",
+      "stale": false
+    }
+  ],
+  "filterCases": [
+    {
+      "name": "no-thresholds",
+      "thresholds": {
+        "minProfit": null,
+        "minVolume": null,
+        "budgetCap": null
+      },
+      "expectedAccepted": [
+        "profitable",
+        "no_budget"
+      ]
+    },
+    {
+      "name": "min-profit-50",
+      "thresholds": {
+        "minProfit": 50.0,
+        "minVolume": null,
+        "budgetCap": null
+      },
+      "expectedAccepted": []
+    },
+    {
+      "name": "min-profit-40",
+      "thresholds": {
+        "minProfit": 40.0,
+        "minVolume": null,
+        "budgetCap": null
+      },
+      "expectedAccepted": [
+        "profitable"
+      ]
+    },
+    {
+      "name": "min-volume-1000",
+      "thresholds": {
+        "minProfit": null,
+        "minVolume": 1000,
+        "budgetCap": null
+      },
+      "expectedAccepted": []
+    },
+    {
+      "name": "min-volume-200",
+      "thresholds": {
+        "minProfit": null,
+        "minVolume": 200,
+        "budgetCap": null
+      },
+      "expectedAccepted": [
+        "profitable"
+      ]
+    },
+    {
+      "name": "budget-1500",
+      "thresholds": {
+        "minProfit": null,
+        "minVolume": null,
+        "budgetCap": 1500.0
+      },
+      "expectedAccepted": [
+        "no_budget"
+      ]
+    },
+    {
+      "name": "budget-2500",
+      "thresholds": {
+        "minProfit": null,
+        "minVolume": null,
+        "budgetCap": 2500.0
+      },
+      "expectedAccepted": [
+        "profitable",
+        "no_budget"
+      ]
+    },
+    {
+      "name": "combined",
+      "thresholds": {
+        "minProfit": 5.0,
+        "minVolume": 10,
+        "budgetCap": 5000.0
+      },
+      "expectedAccepted": [
+        "profitable"
+      ]
+    }
+  ],
+  "rankInput": [
+    {
+      "itemId": "B",
+      "displayName": "B",
+      "buyOrderPrice": 1.0,
+      "sellOfferPrice": 2.0,
+      "bestBuyQuantity": null,
+      "bestSellQuantity": null,
+      "buyVolume": null,
+      "sellVolume": 300,
+      "weeklyAveragePrice": null,
+      "spread": null,
+      "taxAmount": null,
+      "profitPerFlip": 28.7,
+      "roiPercent": 28.7,
+      "profitPerHour": null,
+      "candidateQuantity": null,
+      "requiredBudget": null,
+      "stateHash": "",
+      "lastUpdated": "",
+      "stale": false
+    },
+    {
+      "itemId": "A",
+      "displayName": "A",
+      "buyOrderPrice": 1.0,
+      "sellOfferPrice": 2.0,
+      "bestBuyQuantity": null,
+      "bestSellQuantity": null,
+      "buyVolume": null,
+      "sellVolume": 500,
+      "weeklyAveragePrice": null,
+      "spread": null,
+      "taxAmount": null,
+      "profitPerFlip": 8.9,
+      "roiPercent": 8.9,
+      "profitPerHour": null,
+      "candidateQuantity": null,
+      "requiredBudget": null,
+      "stateHash": "",
+      "lastUpdated": "",
+      "stale": false
+    },
+    {
+      "itemId": "C",
+      "displayName": "C",
+      "buyOrderPrice": 1.0,
+      "sellOfferPrice": 1.0,
+      "bestBuyQuantity": null,
+      "bestSellQuantity": null,
+      "buyVolume": null,
+      "sellVolume": 100,
+      "weeklyAveragePrice": null,
+      "spread": null,
+      "taxAmount": null,
+      "profitPerFlip": -1.0,
+      "roiPercent": -1.0,
+      "profitPerHour": null,
+      "candidateQuantity": null,
+      "requiredBudget": null,
+      "stateHash": "",
+      "lastUpdated": "",
+      "stale": false
+    },
+    {
+      "itemId": "D",
+      "displayName": "D",
+      "buyOrderPrice": 1.0,
+      "sellOfferPrice": 2.0,
+      "bestBuyQuantity": null,
+      "bestSellQuantity": null,
+      "buyVolume": null,
+      "sellVolume": null,
+      "weeklyAveragePrice": null,
+      "spread": null,
+      "taxAmount": null,
+      "profitPerFlip": null,
+      "roiPercent": null,
+      "profitPerHour": null,
+      "candidateQuantity": null,
+      "requiredBudget": null,
+      "stateHash": "",
+      "lastUpdated": "",
+      "stale": false
+    },
+    {
+      "itemId": "E",
+      "displayName": "E",
+      "buyOrderPrice": 1.0,
+      "sellOfferPrice": 2.0,
+      "bestBuyQuantity": null,
+      "bestSellQuantity": null,
+      "buyVolume": null,
+      "sellVolume": null,
+      "weeklyAveragePrice": null,
+      "spread": null,
+      "taxAmount": null,
+      "profitPerFlip": 10.0,
+      "roiPercent": 10.0,
+      "profitPerHour": null,
+      "candidateQuantity": null,
+      "requiredBudget": null,
+      "stateHash": "",
+      "lastUpdated": "",
+      "stale": false
+    },
+    {
+      "itemId": "F",
+      "displayName": "F",
+      "buyOrderPrice": 1.0,
+      "sellOfferPrice": 2.0,
+      "bestBuyQuantity": null,
+      "bestSellQuantity": null,
+      "buyVolume": null,
+      "sellVolume": 999,
+      "weeklyAveragePrice": null,
+      "spread": null,
+      "taxAmount": null,
+      "profitPerFlip": 10.0,
+      "roiPercent": 10.0,
+      "profitPerHour": null,
+      "candidateQuantity": null,
+      "requiredBudget": null,
+      "stateHash": "",
+      "lastUpdated": "",
+      "stale": false
+    }
+  ],
+  "rankExpectedOrder": [
+    "B",
+    "F",
+    "E",
+    "A",
+    "C",
+    "D"
+  ]
+}

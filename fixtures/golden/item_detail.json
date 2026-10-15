@@ -1,0 +1,275 @@
+{
+  "source": "app.services.DashboardService.get_item_detail",
+  "cases": [
+    {
+      "itemId": "ENCHANTED_DIAMOND",
+      "expected": {
+        "item": {
+          "itemId": "ENCHANTED_DIAMOND",
+          "displayName": "Enchanted Diamond",
+          "buyOrderPrice": 1250.0,
+          "sellOfferPrice": 1450.0,
+          "bestBuyQuantity": 64,
+          "bestSellQuantity": 128,
+          "buyVolume": 15000,
+          "sellVolume": 12500,
+          "weeklyAveragePrice": 1320.5,
+          "spread": 200.0,
+          "taxAmount": 14.5,
+          "profitPerFlip": 185.5,
+          "roiPercent": 14.84,
+          "profitPerHour": null,
+          "candidateQuantity": 64,
+          "requiredBudget": 80000.0,
+          "stateHash": "b571db9564fe70a13e91ccf0f58e7392ad10aeca6e8f54871589348c4d30be13",
+          "lastUpdated": "2026-10-11T12:00:00+00:00",
+          "stale": false
+        },
+        "history": [
+          {
+            "capturedAt": 1791720000,
+            "buyOrderPrice": 1250.0,
+            "sellOfferPrice": 1450.0,
+            "buyVolume": 15000,
+            "sellVolume": 12500,
+            "profitPerFlip": 185.5,
+            "roiPercent": 14.84
+          }
+        ],
+        "disclaimer": "Net profit = sell offer - buy order - 1% tax on sale proceeds. Profit/hour is unavailable until the API's volume time basis is confirmed."
+      }
+    },
+    {
+      "itemId": "ENCHANTED_IRON",
+      "expected": {
+        "item": {
+          "itemId": "ENCHANTED_IRON",
+          "displayName": "Enchanted Iron",
+          "buyOrderPrice": 500.0,
+          "sellOfferPrice": 600.0,
+          "bestBuyQuantity": 100,
+          "bestSellQuantity": 80,
+          "buyVolume": 5000,
+          "sellVolume": 4200,
+          "weeklyAveragePrice": 550.0,
+          "spread": 100.0,
+          "taxAmount": 6.0,
+          "profitPerFlip": 94.0,
+          "roiPercent": 18.8,
+          "profitPerHour": null,
+          "candidateQuantity": 80,
+          "requiredBudget": 40000.0,
+          "stateHash": "e16f73464e670dfd10bcb109055495e73000aab8a855bfd49b5936553b70c1b6",
+          "lastUpdated": "2026-10-11T12:00:00+00:00",
+          "stale": false
+        },
+        "history": [
+          {
+            "capturedAt": 1791720000,
+            "buyOrderPrice": 500.0,
+            "sellOfferPrice": 600.0,
+            "buyVolume": 5000,
+            "sellVolume": 4200,
+            "profitPerFlip": 94.0,
+            "roiPercent": 18.8
+          }
+        ],
+        "disclaimer": "Net profit = sell offer - buy order - 1% tax on sale proceeds. Profit/hour is unavailable until the API's volume time basis is confirmed."
+      }
+    },
+    {
+      "itemId": "ENCHANTED_EMERALD",
+      "expected": {
+        "item": {
+          "itemId": "ENCHANTED_EMERALD",
+          "displayName": "Enchanted Emerald",
+          "buyOrderPrice": 800.0,
+          "sellOfferPrice": 950.0,
+          "bestBuyQuantity": 200,
+          "bestSellQuantity": 150,
+          "buyVolume": 3000,
+          "sellVolume": 2800,
+          "weeklyAveragePrice": 870.0,
+          "spread": 150.0,
+          "taxAmount": 9.5,
+          "profitPerFlip": 140.5,
+          "roiPercent": 17.56,
+          "profitPerHour": null,
+          "candidateQuantity": 150,
+          "requiredBudget": 120000.0,
+          "stateHash": "a3409a60d744fc839b7147c43d76af81b337849ad5c9b3ced65df2d399a5dc28",
+          "lastUpdated": "2026-10-11T12:00:00+00:00",
+          "stale": false
+        },
+        "history": [
+          {
+            "capturedAt": 1791720000,
+            "buyOrderPrice": 800.0,
+            "sellOfferPrice": 950.0,
+            "buyVolume": 3000,
+            "sellVolume": 2800,
+            "profitPerFlip": 140.5,
+            "roiPercent": 17.56
+          }
+        ],
+        "disclaimer": "Net profit = sell offer - buy order - 1% tax on sale proceeds. Profit/hour is unavailable until the API's volume time basis is confirmed."
+      }
+    },
+    {
+      "itemId": "SUPER_COMPACTOR_3000",
+      "expected": {
+        "item": {
+          "itemId": "SUPER_COMPACTOR_3000",
+          "displayName": "Super Compactor 3000",
+          "buyOrderPrice": 350000.0,
+          "sellOfferPrice": 420000.0,
+          "bestBuyQuantity": 10,
+          "bestSellQuantity": 5,
+          "buyVolume": 120,
+          "sellVolume": 95,
+          "weeklyAveragePrice": 380000.0,
+          "spread": 70000.0,
+          "taxAmount": 4200.0,
+          "profitPerFlip": 65800.0,
+          "roiPercent": 18.8,
+          "profitPerHour": null,
+          "candidateQuantity": 5,
+          "requiredBudget": 1750000.0,
+          "stateHash": "2f8da4dcf7fa9e88645d30bc57002fc0aedc23c88a59e59f2b7ea9d898032409",
+          "lastUpdated": "2026-10-11T12:00:00+00:00",
+          "stale": false
+        },
+        "history": [
+          {
+            "capturedAt": 1791720000,
+            "buyOrderPrice": 350000.0,
+            "sellOfferPrice": 420000.0,
+            "buyVolume": 120,
+            "sellVolume": 95,
+            "profitPerFlip": 65800.0,
+            "roiPercent": 18.8
+          }
+        ],
+        "disclaimer": "Net profit = sell offer - buy order - 1% tax on sale proceeds. Profit/hour is unavailable until the API's volume time basis is confirmed."
+      }
+    },
+    {
+      "itemId": "REVENANT_FLESH",
+      "expected": {
+        "item": {
+          "itemId": "REVENANT_FLESH",
+          "displayName": "Revenant Flesh",
+          "buyOrderPrice": 2.0,
+          "sellOfferPrice": 3.5,
+          "bestBuyQuantity": 50000,
+          "bestSellQuantity": 25000,
+          "buyVolume": 250000,
+          "sellVolume": 180000,
+          "weeklyAveragePrice": 2.8,
+          "spread": 1.5,
+          "taxAmount": 0.04,
+          "profitPerFlip": 1.47,
+          "roiPercent": 73.25,
+          "profitPerHour": null,
+          "candidateQuantity": 25000,
+          "requiredBudget": 50000.0,
+          "stateHash": "405cea65918cc36a93c6980942e029b6a82f0973d3acdcd67a46f394bd4f6ed9",
+          "lastUpdated": "2026-10-11T12:00:00+00:00",
+          "stale": false
+        },
+        "history": [
+          {
+            "capturedAt": 1791720000,
+            "buyOrderPrice": 2.0,
+            "sellOfferPrice": 3.5,
+            "buyVolume": 250000,
+            "sellVolume": 180000,
+            "profitPerFlip": 1.47,
+            "roiPercent": 73.25
+          }
+        ],
+        "disclaimer": "Net profit = sell offer - buy order - 1% tax on sale proceeds. Profit/hour is unavailable until the API's volume time basis is confirmed."
+      }
+    },
+    {
+      "itemId": "UNPROFITABLE_ITEM",
+      "expected": {
+        "item": {
+          "itemId": "UNPROFITABLE_ITEM",
+          "displayName": "Unprofitable Item",
+          "buyOrderPrice": 100.0,
+          "sellOfferPrice": 100.0,
+          "bestBuyQuantity": 50,
+          "bestSellQuantity": 50,
+          "buyVolume": 500,
+          "sellVolume": 400,
+          "weeklyAveragePrice": 100.0,
+          "spread": 0.0,
+          "taxAmount": 1.0,
+          "profitPerFlip": -1.0,
+          "roiPercent": -1.0,
+          "profitPerHour": null,
+          "candidateQuantity": 50,
+          "requiredBudget": 5000.0,
+          "stateHash": "b63ac4d83a2dc70623b093c0b78da7274a777eeeb33ecb844ce26b26d8b6b389",
+          "lastUpdated": "2026-10-11T12:00:00+00:00",
+          "stale": false
+        },
+        "history": [
+          {
+            "capturedAt": 1791720000,
+            "buyOrderPrice": 100.0,
+            "sellOfferPrice": 100.0,
+            "buyVolume": 500,
+            "sellVolume": 400,
+            "profitPerFlip": -1.0,
+            "roiPercent": -1.0
+          }
+        ],
+        "disclaimer": "Net profit = sell offer - buy order - 1% tax on sale proceeds. Profit/hour is unavailable until the API's volume time basis is confirmed."
+      }
+    },
+    {
+      "itemId": "MISSING_SIDE_ITEM",
+      "expected": {
+        "item": {
+          "itemId": "MISSING_SIDE_ITEM",
+          "displayName": "Missing Side Item",
+          "buyOrderPrice": 50.0,
+          "sellOfferPrice": null,
+          "bestBuyQuantity": 10,
+          "bestSellQuantity": null,
+          "buyVolume": 100,
+          "sellVolume": 0,
+          "weeklyAveragePrice": 50.0,
+          "spread": null,
+          "taxAmount": null,
+          "profitPerFlip": null,
+          "roiPercent": null,
+          "profitPerHour": null,
+          "candidateQuantity": null,
+          "requiredBudget": null,
+          "stateHash": "757399a3798135e8b5554c2da423e4e5d8024b2a1b8ab0c8056e906ca315eee0",
+          "lastUpdated": "2026-10-11T12:00:00+00:00",
+          "stale": false
+        },
+        "history": [
+          {
+            "capturedAt": 1791720000,
+            "buyOrderPrice": 50.0,
+            "sellOfferPrice": null,
+            "buyVolume": 100,
+            "sellVolume": 0,
+            "profitPerFlip": null,
+            "roiPercent": null
+          }
+        ],
+        "disclaimer": "Net profit = sell offer - buy order - 1% tax on sale proceeds. Profit/hour is unavailable until the API's volume time basis is confirmed."
+      }
+    },
+    {
+      "itemId": "NON_EXISTENT",
+      "expected": null
+    }
+  ]
+}

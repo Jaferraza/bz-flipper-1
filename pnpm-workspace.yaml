@@ -1,0 +1,20 @@
+# pnpm reads workspaces from this file, not from package.json's "workspaces".
+# npm/yarn use the "workspaces" field in package.json; both are kept so either
+# package manager resolves the same two packages.
+packages:
+  - 'apps/api'
+  - 'apps/web'
+
+# Build scripts are denied by default (pnpm's supply-chain default). These three
+# need theirs to produce their native binaries, so they are explicitly allowed
+# rather than approved interactively:
+#   esbuild  — Wrangler's bundler; its postinstall fetches the platform binary
+#   workerd  — the Workers runtime used by `wrangler dev` and vitest-pool-workers
+allowBuilds:
+  esbuild: true
+  workerd: true
+
+# Pinned deliberately: @cloudflare/workers-types ships a date-stamped version and
+# 5.20261011.1 matches the compatibility_date in apps/api/wrangler.jsonc.
+minimumReleaseAgeExclude:
+  - '@cloudflare/workers-types@5.20261011.1'

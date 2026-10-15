@@ -1,0 +1,66 @@
+{
+  "source": "app.bazaar_adapter.compute_state_hash",
+  "note": "json.dumps(sort_keys=True) then sha256 hex; None -> null",
+  "cases": [
+    {
+      "input": {
+        "item_id": "enchanted_diamond",
+        "buy": 1255.3,
+        "sell": 1314.6,
+        "bv": 51924,
+        "sv": 24978
+      },
+      "expected": "beb2e2174ed8f74a55f2417a4686105e32233524795a1f09cf180422f91562c3"
+    },
+    {
+      "input": {
+        "item_id": "ENCHANTED_DIAMOND",
+        "buy": 1255.3,
+        "sell": 1314.6,
+        "bv": 51924,
+        "sv": 24978
+      },
+      "expected": "24092beada3c50f5f1f810a94124a19ac27035827adcc715016c0929c5ce9a29"
+    },
+    {
+      "input": {
+        "item_id": "wheat",
+        "buy": null,
+        "sell": 3.4,
+        "bv": null,
+        "sv": 5955
+      },
+      "expected": "eba596c66b69b8d2bff59f03aab9e7ca34d6262af3718ee84ffdafa8e2b2fdb3"
+    },
+    {
+      "input": {
+        "item_id": "wheat",
+        "buy": 0.8,
+        "sell": null,
+        "bv": 42230,
+        "sv": null
+      },
+      "expected": "52163437e4f3ed6e6771b2f159d120ed5ab7e9e02471f84e07e56fe72b255dd2"
+    },
+    {
+      "input": {
+        "item_id": "",
+        "buy": 0.0,
+        "sell": 0.0,
+        "bv": 0,
+        "sv": 0
+      },
+      "expected": "017cac155c8d1e5d5c4c24abae6a4cceb0c4a3f053d54bb42575e5ede31d8664"
+    },
+    {
+      "input": {
+        "item_id": "x",
+        "buy": 1.0,
+        "sell": 2.0,
+        "bv": 1,
+        "sv": 2
+      },
+      "expected": "9f8f43fa2b6d6c3162cb0ad7e7eb3b46b9ffde1e8a743b95ecdb2b9665f0a6ed"
+    }
+  ]
+}

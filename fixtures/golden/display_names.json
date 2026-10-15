@@ -1,0 +1,65 @@
+{
+  "source": "app.bazaar_adapter.derive_display_name",
+  "cases": [
+    {
+      "input": "ENCHANTED_DIAMOND",
+      "output": "Enchanted Diamond"
+    },
+    {
+      "input": "enchanted_diamond",
+      "output": "Enchanted Diamond"
+    },
+    {
+      "input": "super_compactor_3000",
+      "output": "Super Compactor 3000"
+    },
+    {
+      "input": "SUPER_COMPACTOR_3000",
+      "output": "Super Compactor 3000"
+    },
+    {
+      "input": "mite_gel",
+      "output": "Mite Gel"
+    },
+    {
+      "input": "wheat",
+      "output": "Wheat"
+    },
+    {
+      "input": "a",
+      "output": "A"
+    },
+    {
+      "input": "",
+      "output": ""
+    },
+    {
+      "input": "_leading",
+      "output": "Leading"
+    },
+    {
+      "input": "trailing_",
+      "output": "Trailing"
+    },
+    {
+      "input": "double__underscore",
+      "output": "Double Underscore"
+    },
+    {
+      "input": "mixed_CaSe_item",
+      "output": "Mixed Case Item"
+    },
+    {
+      "input": "already Spaced Name",
+      "output": "Already Spaced Name"
+    },
+    {
+      "input": "with-hyphen",
+      "output": "With-hyphen"
+    },
+    {
+      "input": "123_numeric_first",
+      "output": "123 Numeric First"
+    }
+  ]
+}

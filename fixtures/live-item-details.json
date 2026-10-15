@@ -1,0 +1,239 @@
+{
+  "sample": [
+    "enchanted_diamond",
+    "wheat",
+    "mite_gel"
+  ],
+  "responses": {
+    "enchanted_diamond": {
+      "http_status": 200,
+      "request_path": "/v1/skyblock/bazaar/enchanted_diamond/details",
+      "payload": {
+        "success": true,
+        "itemId": "enchanted_diamond",
+        "buyTopEntries": [
+          {
+            "price": 1255.2999999999952,
+            "quantity": 10433,
+            "orderCount": 1
+          },
+          {
+            "price": 1255.1999999999953,
+            "quantity": 1160,
+            "orderCount": 1
+          },
+          {
+            "price": 1255.0999999999954,
+            "quantity": 1300,
+            "orderCount": 1
+          },
+          {
+            "price": 1254.299999999996,
+            "quantity": 1016,
+            "orderCount": 1
+          },
+          {
+            "price": 1253.8999999999965,
+            "quantity": 1,
+            "orderCount": 1
+          },
+          {
+            "price": 1252.4999999999977,
+            "quantity": 5760,
+            "orderCount": 1
+          },
+          {
+            "price": 1251.2999999999988,
+            "quantity": 12186,
+            "orderCount": 1
+          },
+          {
+            "price": 1101.099999999999,
+            "quantity": 7373,
+            "orderCount": 1
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": 1314.6000000000004,
+            "quantity": 83,
+            "orderCount": 1
+          },
+          {
+            "price": 1314.7000000000003,
+            "quantity": 1156,
+            "orderCount": 2
+          },
+          {
+            "price": 1314.9,
+            "quantity": 767,
+            "orderCount": 1
+          },
+          {
+            "price": 1315.0,
+            "quantity": 2541,
+            "orderCount": 4
+          },
+          {
+            "price": 1318.7000000000012,
+            "quantity": 382,
+            "orderCount": 2
+          },
+          {
+            "price": 1318.900000000001,
+            "quantity": 598,
+            "orderCount": 1
+          },
+          {
+            "price": 1319.000000000001,
+            "quantity": 20,
+            "orderCount": 1
+          },
+          {
+            "price": 1319.1000000000008,
+            "quantity": 750,
+            "orderCount": 1
+          }
+        ],
+        "buyVolume": 51924,
+        "sellVolume": 24978,
+        "weeklyAveragePrice": 1293.2338676122909
+      }
+    },
+    "wheat": {
+      "http_status": 200,
+      "request_path": "/v1/skyblock/bazaar/wheat/details",
+      "payload": {
+        "success": true,
+        "itemId": "wheat",
+        "buyTopEntries": [
+          {
+            "price": 0.8,
+            "quantity": 20878,
+            "orderCount": 2
+          },
+          {
+            "price": 0.2,
+            "quantity": 11367,
+            "orderCount": 1
+          },
+          {
+            "price": 0.1,
+            "quantity": 9985,
+            "orderCount": 1
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": 3.4,
+            "quantity": 709,
+            "orderCount": 2
+          },
+          {
+            "price": 3.5,
+            "quantity": 5246,
+            "orderCount": 5
+          }
+        ],
+        "buyVolume": 42230,
+        "sellVolume": 5955,
+        "weeklyAveragePrice": 0.9857391304347827
+      }
+    },
+    "mite_gel": {
+      "http_status": 200,
+      "request_path": "/v1/skyblock/bazaar/mite_gel/details",
+      "payload": {
+        "success": true,
+        "itemId": "mite_gel",
+        "buyTopEntries": [
+          {
+            "price": 1903.0999999999963,
+            "quantity": 1610,
+            "orderCount": 1
+          },
+          {
+            "price": 1902.9999999999964,
+            "quantity": 926,
+            "orderCount": 1
+          },
+          {
+            "price": 1900.8999999999983,
+            "quantity": 3,
+            "orderCount": 1
+          },
+          {
+            "price": 1859.6999999999912,
+            "quantity": 387,
+            "orderCount": 1
+          },
+          {
+            "price": 1859.4999999999914,
+            "quantity": 1818,
+            "orderCount": 1
+          },
+          {
+            "price": 1800.0,
+            "quantity": 833,
+            "orderCount": 1
+          },
+          {
+            "price": 1717.9999999999982,
+            "quantity": 4,
+            "orderCount": 1
+          },
+          {
+            "price": 1702.9999999999973,
+            "quantity": 400,
+            "orderCount": 1
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": 2000.0,
+            "quantity": 4,
+            "orderCount": 1
+          },
+          {
+            "price": 2221.7000000000003,
+            "quantity": 2074,
+            "orderCount": 1
+          },
+          {
+            "price": 2221.8,
+            "quantity": 11,
+            "orderCount": 1
+          },
+          {
+            "price": 2221.9,
+            "quantity": 12,
+            "orderCount": 1
+          },
+          {
+            "price": 2222.0,
+            "quantity": 11,
+            "orderCount": 1
+          },
+          {
+            "price": 2324.2000000000007,
+            "quantity": 10,
+            "orderCount": 1
+          },
+          {
+            "price": 2324.4000000000005,
+            "quantity": 27,
+            "orderCount": 1
+          },
+          {
+            "price": 2324.6000000000004,
+            "quantity": 180,
+            "orderCount": 1
+          }
+        ],
+        "buyVolume": 8222,
+        "sellVolume": 4669,
+        "weeklyAveragePrice": 1957.33205970149
+      }
+    }
+  }
+}

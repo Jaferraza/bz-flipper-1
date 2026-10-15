@@ -1,0 +1,294 @@
+{
+  "source": "app.bazaar_adapter.adapt_bazaar_item",
+  "fetchedAt": "2026-10-11T12:00:00+00:00",
+  "taxRate": 0.01,
+  "cases": [
+    {
+      "input": {
+        "success": true,
+        "itemId": "enchanted_diamond",
+        "buyTopEntries": [
+          {
+            "price": 1255.2999999999952,
+            "quantity": 10433,
+            "orderCount": 1
+          },
+          {
+            "price": 1255.1999999999953,
+            "quantity": 1160,
+            "orderCount": 1
+          },
+          {
+            "price": 1255.0999999999954,
+            "quantity": 1300,
+            "orderCount": 1
+          },
+          {
+            "price": 1254.299999999996,
+            "quantity": 1016,
+            "orderCount": 1
+          },
+          {
+            "price": 1253.8999999999965,
+            "quantity": 1,
+            "orderCount": 1
+          },
+          {
+            "price": 1252.4999999999977,
+            "quantity": 5760,
+            "orderCount": 1
+          },
+          {
+            "price": 1251.2999999999988,
+            "quantity": 12186,
+            "orderCount": 1
+          },
+          {
+            "price": 1101.099999999999,
+            "quantity": 7373,
+            "orderCount": 1
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": 1314.6000000000004,
+            "quantity": 83,
+            "orderCount": 1
+          },
+          {
+            "price": 1314.7000000000003,
+            "quantity": 1156,
+            "orderCount": 2
+          },
+          {
+            "price": 1314.9,
+            "quantity": 767,
+            "orderCount": 1
+          },
+          {
+            "price": 1315.0,
+            "quantity": 2541,
+            "orderCount": 4
+          },
+          {
+            "price": 1318.7000000000012,
+            "quantity": 382,
+            "orderCount": 2
+          },
+          {
+            "price": 1318.900000000001,
+            "quantity": 598,
+            "orderCount": 1
+          },
+          {
+            "price": 1319.000000000001,
+            "quantity": 20,
+            "orderCount": 1
+          },
+          {
+            "price": 1319.1000000000008,
+            "quantity": 750,
+            "orderCount": 1
+          }
+        ],
+        "buyVolume": 51924,
+        "sellVolume": 24978,
+        "weeklyAveragePrice": 1293.2338676122909
+      },
+      "expected": {
+        "itemId": "enchanted_diamond",
+        "displayName": "Enchanted Diamond",
+        "buyOrderPrice": 1255.2999999999952,
+        "sellOfferPrice": 1314.6000000000004,
+        "bestBuyQuantity": 10433,
+        "bestSellQuantity": 83,
+        "buyVolume": 51924,
+        "sellVolume": 24978,
+        "weeklyAveragePrice": 1293.2338676122909,
+        "spread": 59.3,
+        "taxAmount": 13.15,
+        "profitPerFlip": 46.15,
+        "roiPercent": 3.68,
+        "profitPerHour": null,
+        "candidateQuantity": 83,
+        "requiredBudget": 104189.9,
+        "stateHash": "030b7aea61dd666d0d7b109d92015e85bad521c4ca9973c1e6367b8b427cab69",
+        "lastUpdated": "2026-10-11T12:00:00+00:00",
+        "stale": false
+      }
+    },
+    {
+      "input": {
+        "success": true,
+        "itemId": "wheat",
+        "buyTopEntries": [
+          {
+            "price": 0.8,
+            "quantity": 20878,
+            "orderCount": 2
+          },
+          {
+            "price": 0.2,
+            "quantity": 11367,
+            "orderCount": 1
+          },
+          {
+            "price": 0.1,
+            "quantity": 9985,
+            "orderCount": 1
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": 3.4,
+            "quantity": 709,
+            "orderCount": 2
+          },
+          {
+            "price": 3.5,
+            "quantity": 5246,
+            "orderCount": 5
+          }
+        ],
+        "buyVolume": 42230,
+        "sellVolume": 5955,
+        "weeklyAveragePrice": 0.9857391304347827
+      },
+      "expected": {
+        "itemId": "wheat",
+        "displayName": "Wheat",
+        "buyOrderPrice": 0.8,
+        "sellOfferPrice": 3.4,
+        "bestBuyQuantity": 20878,
+        "bestSellQuantity": 709,
+        "buyVolume": 42230,
+        "sellVolume": 5955,
+        "weeklyAveragePrice": 0.9857391304347827,
+        "spread": 2.6,
+        "taxAmount": 0.03,
+        "profitPerFlip": 2.57,
+        "roiPercent": 320.75,
+        "profitPerHour": null,
+        "candidateQuantity": 709,
+        "requiredBudget": 567.2,
+        "stateHash": "b885e51a3d74adf2a63ecee62e643e4ad5c6335d3243d464b4f498b2646f4fab",
+        "lastUpdated": "2026-10-11T12:00:00+00:00",
+        "stale": false
+      }
+    },
+    {
+      "input": {
+        "success": true,
+        "itemId": "mite_gel",
+        "buyTopEntries": [
+          {
+            "price": 1903.0999999999963,
+            "quantity": 1610,
+            "orderCount": 1
+          },
+          {
+            "price": 1902.9999999999964,
+            "quantity": 926,
+            "orderCount": 1
+          },
+          {
+            "price": 1900.8999999999983,
+            "quantity": 3,
+            "orderCount": 1
+          },
+          {
+            "price": 1859.6999999999912,
+            "quantity": 387,
+            "orderCount": 1
+          },
+          {
+            "price": 1859.4999999999914,
+            "quantity": 1818,
+            "orderCount": 1
+          },
+          {
+            "price": 1800.0,
+            "quantity": 833,
+            "orderCount": 1
+          },
+          {
+            "price": 1717.9999999999982,
+            "quantity": 4,
+            "orderCount": 1
+          },
+          {
+            "price": 1702.9999999999973,
+            "quantity": 400,
+            "orderCount": 1
+          }
+        ],
+        "sellTopEntries": [
+          {
+            "price": 2000.0,
+            "quantity": 4,
+            "orderCount": 1
+          },
+          {
+            "price": 2221.7000000000003,
+            "quantity": 2074,
+            "orderCount": 1
+          },
+          {
+            "price": 2221.8,
+            "quantity": 11,
+            "orderCount": 1
+          },
+          {
+            "price": 2221.9,
+            "quantity": 12,
+            "orderCount": 1
+          },
+          {
+            "price": 2222.0,
+            "quantity": 11,
+            "orderCount": 1
+          },
+          {
+            "price": 2324.2000000000007,
+            "quantity": 10,
+            "orderCount": 1
+          },
+          {
+            "price": 2324.4000000000005,
+            "quantity": 27,
+            "orderCount": 1
+          },
+          {
+            "price": 2324.6000000000004,
+            "quantity": 180,
+            "orderCount": 1
+          }
+        ],
+        "buyVolume": 8222,
+        "sellVolume": 4669,
+        "weeklyAveragePrice": 1957.33205970149
+      },
+      "expected": {
+        "itemId": "mite_gel",
+        "displayName": "Mite Gel",
+        "buyOrderPrice": 1903.0999999999963,
+        "sellOfferPrice": 2000.0,
+        "bestBuyQuantity": 1610,
+        "bestSellQuantity": 4,
+        "buyVolume": 8222,
+        "sellVolume": 4669,
+        "weeklyAveragePrice": 1957.33205970149,
+        "spread": 96.9,
+        "taxAmount": 20.0,
+        "profitPerFlip": 76.9,
+        "roiPercent": 4.04,
+        "profitPerHour": null,
+        "candidateQuantity": 4,
+        "requiredBudget": 7612.4,
+        "stateHash": "a8e46c76b0d5e03c5a75e7646eb609b1318cebc58868c0f7bdb45fc2a0757718",
+        "lastUpdated": "2026-10-11T12:00:00+00:00",
+        "stale": false
+      }
+    }
+  ]
+}

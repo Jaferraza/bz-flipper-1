@@ -1,0 +1,15 @@
+# Local development secrets for `wrangler dev` — copy to `.dev.vars`.
+# `.dev.vars` is git-ignored. NEVER put real values in this example file.
+
+# Upstream credential, sent in the header named by CRAFTERSMC_API_KEY_HEADER.
+# While CRAFTERSMC_API_KEY is empty the refresher never calls upstream.
+CRAFTERSMC_API_KEY=
+
+# The shared password that gates the whole site. Treated as opaque text; a
+# longer passphrase is strongly preferred over four digits (see plan §18 Q-B).
+SITE_PASSWORD=
+
+# >= 32 random bytes, e.g. `openssl rand -base64 48`.
+# The session key is derived from SESSION_SECRET **and** SITE_PASSWORD, so
+# changing either one invalidates every existing cookie.
+SESSION_SECRET=

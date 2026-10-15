@@ -1,0 +1,49 @@
+{
+  // Cloudflare Worker for BZ Flip: password gate, /api/* read paths,
+  // POST /api/favorites, and the scheduled refresh tick.
+  //
+  // Reachable ONLY through the Pages service binding (workers_dev=false,
+  // preview_urls=false, no routes), so it has no public hostname.
+  //
+  // `database_id` values are placeholders until Phase 5, when the user creates
+  // the D1 databases (`wrangler d1 create bz-flip`) and pastes the ids in.
+  // `wrangler d1 migrations apply --local` works before then.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bz-flip-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-10-11",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bz-flip-db",
+      "database_id": "fc093a40-42f6-4130-a6c6-9cccd124eb57",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "vars": {
+    "CRAFTERSMC_API_BASE_URL": "https://api.craftersmc.net",
+    "CRAFTERSMC_API_KEY_HEADER": "X-API-Key",
+    // Local development only. Production and staging set this with
+    // `wrangler secret put CRAFTERSMC_API_KEY`; leaving it empty here means a
+    // deployed Worker without the secret simply never calls upstream.
+    "REFRESHER_ENABLED": "true"
+  }
+  // Secrets — never in this file, never in git:
+  //   CRAFTERSMC_API_KEY   upstream credential
+  //   SITE_PASSWORD        the shared gate password
+  //   SESSION_SECRET       >= 32 random bytes; rotating it logs everyone out
+  // Set with:  wrangler secret put <NAME>
+}

@@ -1,0 +1,26 @@
+{
+  "name": "bz-flip",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CraftersMC Bazaar Flip Dashboard — Cloudflare Worker backend + Pages frontend",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "test": "pnpm -r test",
+    "test:api": "pnpm --filter bz-flip-api test",
+    "typecheck": "pnpm -r typecheck",
+    "dev:api": "pnpm --filter bz-flip-api dev",
+    "dev:web": "pnpm --filter bz-flip-web dev",
+    "deploy:api": "pnpm --filter bz-flip-api deploy",
+    "deploy:web": "pnpm --filter bz-flip-web deploy"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

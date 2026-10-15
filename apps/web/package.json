@@ -1,0 +1,19 @@
+{
+  "name": "bz-flip-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pages frontend for BZ Flip: static dashboard shell plus the /api/* service-binding proxy.",
+  "scripts": {
+    "dev": "wrangler pages dev ./public --service BACKEND=bz-flip-api",
+    "deploy": "wrangler pages deploy ./public",
+    "deploy:preview": "wrangler pages deploy ./public --branch preview",
+    "test": "echo \"no automated frontend tests; see the Phase 4 manual checklist in docs/PARITY.md\" && exit 0",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261011.1",
+    "typescript": "5.9.3",
+    "wrangler": "4.149.0"
+  }
+}

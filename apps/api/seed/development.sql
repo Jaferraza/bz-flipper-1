@@ -1,0 +1,54 @@
+-- GENERATED FILE - do not edit by hand.
+-- Produced by scripts/generate_d1_seed.py from the Flask adapter, so the
+-- seeded values are exactly what fixtures/golden/ says the port must produce.
+-- Seed instant: 2026-10-11T12:00:00+00:00
+
+-- Auth throttling and the rolling guard start empty.
+DELETE FROM login_failures;
+DELETE FROM upstream_log;
+DELETE FROM item_history;
+DELETE FROM favorites;
+DELETE FROM item_state;
+DELETE FROM catalog;
+DELETE FROM refresher_meta;
+
+INSERT INTO refresher_meta (key, value) VALUES ('enabled', '1');
+INSERT INTO refresher_meta (key, value) VALUES ('warmup_done', '0');
+
+INSERT INTO catalog (item_id, display_name, first_seen_at, last_seen_at) VALUES ('ENCHANTED_DIAMOND', 'Enchanted Diamond', 1791720000, 1791720000);
+INSERT INTO catalog (item_id, display_name, first_seen_at, last_seen_at) VALUES ('ENCHANTED_EMERALD', 'Enchanted Emerald', 1791720000, 1791720000);
+INSERT INTO catalog (item_id, display_name, first_seen_at, last_seen_at) VALUES ('ENCHANTED_IRON', 'Enchanted Iron', 1791720000, 1791720000);
+INSERT INTO catalog (item_id, display_name, first_seen_at, last_seen_at) VALUES ('MISSING_SIDE_ITEM', 'Missing Side Item', 1791720000, 1791720000);
+INSERT INTO catalog (item_id, display_name, first_seen_at, last_seen_at) VALUES ('REVENANT_FLESH', 'Revenant Flesh', 1791720000, 1791720000);
+INSERT INTO catalog (item_id, display_name, first_seen_at, last_seen_at) VALUES ('SUPER_COMPACTOR_3000', 'Super Compactor 3000', 1791720000, 1791720000);
+INSERT INTO catalog (item_id, display_name, first_seen_at, last_seen_at) VALUES ('UNPROFITABLE_ITEM', 'Unprofitable Item', 1791720000, 1791720000);
+INSERT INTO catalog (item_id, display_name, first_seen_at, last_seen_at) VALUES ('enchanted_diamond', 'Enchanted Diamond', 1791720000, 1791720000);
+INSERT INTO catalog (item_id, display_name, first_seen_at, last_seen_at) VALUES ('mite_gel', 'Mite Gel', 1791720000, 1791720000);
+INSERT INTO catalog (item_id, display_name, first_seen_at, last_seen_at) VALUES ('never_fetched_item', 'Never Fetched Item', 1791720000, 1791720000);
+INSERT INTO catalog (item_id, display_name, first_seen_at, last_seen_at) VALUES ('wheat', 'Wheat', 1791720000, 1791720000);
+
+INSERT INTO item_state (item_id, buy_order_price, sell_offer_price, buy_volume, sell_volume, weekly_average_price, spread, tax_amount, profit_per_flip, roi_percent, best_buy_quantity, best_sell_quantity, state_hash, last_success_at, last_attempt_at, status, consecutive_failures, priority) VALUES ('ENCHANTED_DIAMOND', 1250.0, 1450.0, 15000, 12500, 1320.5, 200.0, 14.5, 185.5, 14.84, 64, 128, 'b571db9564fe70a13e91ccf0f58e7392ad10aeca6e8f54871589348c4d30be13', 1791720000, 1791720000, 'ok', 0, 0);
+INSERT INTO item_state (item_id, buy_order_price, sell_offer_price, buy_volume, sell_volume, weekly_average_price, spread, tax_amount, profit_per_flip, roi_percent, best_buy_quantity, best_sell_quantity, state_hash, last_success_at, last_attempt_at, status, consecutive_failures, priority) VALUES ('ENCHANTED_EMERALD', 800.0, 950.0, 3000, 2800, 870.0, 150.0, 9.5, 140.5, 17.56, 200, 150, 'a3409a60d744fc839b7147c43d76af81b337849ad5c9b3ced65df2d399a5dc28', 1791720000, 1791720000, 'ok', 0, 0);
+INSERT INTO item_state (item_id, buy_order_price, sell_offer_price, buy_volume, sell_volume, weekly_average_price, spread, tax_amount, profit_per_flip, roi_percent, best_buy_quantity, best_sell_quantity, state_hash, last_success_at, last_attempt_at, status, consecutive_failures, priority) VALUES ('ENCHANTED_IRON', 500.0, 600.0, 5000, 4200, 550.0, 100.0, 6.0, 94.0, 18.8, 100, 80, 'e16f73464e670dfd10bcb109055495e73000aab8a855bfd49b5936553b70c1b6', 1791720000, 1791720000, 'ok', 0, 0);
+INSERT INTO item_state (item_id, buy_order_price, sell_offer_price, buy_volume, sell_volume, weekly_average_price, spread, tax_amount, profit_per_flip, roi_percent, best_buy_quantity, best_sell_quantity, state_hash, last_success_at, last_attempt_at, status, consecutive_failures, priority) VALUES ('MISSING_SIDE_ITEM', 50.0, NULL, 100, 0, 50.0, NULL, NULL, NULL, NULL, 10, NULL, '757399a3798135e8b5554c2da423e4e5d8024b2a1b8ab0c8056e906ca315eee0', 1791720000, 1791720000, 'ok', 0, 0);
+INSERT INTO item_state (item_id, buy_order_price, sell_offer_price, buy_volume, sell_volume, weekly_average_price, spread, tax_amount, profit_per_flip, roi_percent, best_buy_quantity, best_sell_quantity, state_hash, last_success_at, last_attempt_at, status, consecutive_failures, priority) VALUES ('REVENANT_FLESH', 2.0, 3.5, 250000, 180000, 2.8, 1.5, 0.04, 1.47, 73.25, 50000, 25000, '405cea65918cc36a93c6980942e029b6a82f0973d3acdcd67a46f394bd4f6ed9', 1791720000, 1791720000, 'ok', 0, 0);
+INSERT INTO item_state (item_id, buy_order_price, sell_offer_price, buy_volume, sell_volume, weekly_average_price, spread, tax_amount, profit_per_flip, roi_percent, best_buy_quantity, best_sell_quantity, state_hash, last_success_at, last_attempt_at, status, consecutive_failures, priority) VALUES ('SUPER_COMPACTOR_3000', 350000.0, 420000.0, 120, 95, 380000.0, 70000.0, 4200.0, 65800.0, 18.8, 10, 5, '2f8da4dcf7fa9e88645d30bc57002fc0aedc23c88a59e59f2b7ea9d898032409', 1791720000, 1791720000, 'ok', 0, 0);
+INSERT INTO item_state (item_id, buy_order_price, sell_offer_price, buy_volume, sell_volume, weekly_average_price, spread, tax_amount, profit_per_flip, roi_percent, best_buy_quantity, best_sell_quantity, state_hash, last_success_at, last_attempt_at, status, consecutive_failures, priority) VALUES ('UNPROFITABLE_ITEM', 100.0, 100.0, 500, 400, 100.0, 0.0, 1.0, -1.0, -1.0, 50, 50, 'b63ac4d83a2dc70623b093c0b78da7274a777eeeb33ecb844ce26b26d8b6b389', 1791720000, 1791720000, 'ok', 0, 0);
+INSERT INTO item_state (item_id, buy_order_price, sell_offer_price, buy_volume, sell_volume, weekly_average_price, spread, tax_amount, profit_per_flip, roi_percent, best_buy_quantity, best_sell_quantity, state_hash, last_success_at, last_attempt_at, status, consecutive_failures, priority) VALUES ('enchanted_diamond', 1255.2999999999952, 1314.6000000000004, 51924, 24978, 1293.2338676122909, 59.3, 13.15, 46.15, 3.68, 10433, 83, '030b7aea61dd666d0d7b109d92015e85bad521c4ca9973c1e6367b8b427cab69', 1791720000, 1791720000, 'ok', 0, 0);
+INSERT INTO item_state (item_id, buy_order_price, sell_offer_price, buy_volume, sell_volume, weekly_average_price, spread, tax_amount, profit_per_flip, roi_percent, best_buy_quantity, best_sell_quantity, state_hash, last_success_at, last_attempt_at, status, consecutive_failures, priority) VALUES ('mite_gel', 1903.0999999999963, 2000.0, 8222, 4669, 1957.33205970149, 96.9, 20.0, 76.9, 4.04, 1610, 4, 'a8e46c76b0d5e03c5a75e7646eb609b1318cebc58868c0f7bdb45fc2a0757718', 1791720000, 1791720000, 'ok', 0, 0);
+INSERT INTO item_state (item_id, status, last_attempt_at, priority) VALUES ('never_fetched_item', 'pending', NULL, 0);
+INSERT INTO item_state (item_id, buy_order_price, sell_offer_price, buy_volume, sell_volume, weekly_average_price, spread, tax_amount, profit_per_flip, roi_percent, best_buy_quantity, best_sell_quantity, state_hash, last_success_at, last_attempt_at, status, consecutive_failures, priority) VALUES ('wheat', 0.8, 3.4, 42230, 5955, 0.9857391304347827, 2.6, 0.03, 2.57, 320.75, 20878, 709, 'b885e51a3d74adf2a63ecee62e643e4ad5c6335d3243d464b4f498b2646f4fab', 1791720000, 1791720000, 'ok', 0, 0);
+
+INSERT INTO item_history (item_id, captured_at, buy_order_price, sell_offer_price, buy_volume, sell_volume, spread, tax_amount, profit_per_flip, roi_percent, state_hash) VALUES ('ENCHANTED_DIAMOND', 1791712800, 1250.0, 1450.0, 15000, 12500, 200.0, 14.5, 185.5, 14.84, 'seed-prior-b571db9564fe70a13e91ccf0f58e7392ad10aeca6e8f54871589348c4d30be13');
+INSERT INTO item_history (item_id, captured_at, buy_order_price, sell_offer_price, buy_volume, sell_volume, spread, tax_amount, profit_per_flip, roi_percent, state_hash) VALUES ('ENCHANTED_EMERALD', 1791712800, 800.0, 950.0, 3000, 2800, 150.0, 9.5, 140.5, 17.56, 'seed-prior-a3409a60d744fc839b7147c43d76af81b337849ad5c9b3ced65df2d399a5dc28');
+INSERT INTO item_history (item_id, captured_at, buy_order_price, sell_offer_price, buy_volume, sell_volume, spread, tax_amount, profit_per_flip, roi_percent, state_hash) VALUES ('ENCHANTED_IRON', 1791712800, 500.0, 600.0, 5000, 4200, 100.0, 6.0, 94.0, 18.8, 'seed-prior-e16f73464e670dfd10bcb109055495e73000aab8a855bfd49b5936553b70c1b6');
+INSERT INTO item_history (item_id, captured_at, buy_order_price, sell_offer_price, buy_volume, sell_volume, spread, tax_amount, profit_per_flip, roi_percent, state_hash) VALUES ('MISSING_SIDE_ITEM', 1791712800, 50.0, NULL, 100, 0, NULL, NULL, NULL, NULL, 'seed-prior-757399a3798135e8b5554c2da423e4e5d8024b2a1b8ab0c8056e906ca315eee0');
+INSERT INTO item_history (item_id, captured_at, buy_order_price, sell_offer_price, buy_volume, sell_volume, spread, tax_amount, profit_per_flip, roi_percent, state_hash) VALUES ('REVENANT_FLESH', 1791712800, 2.0, 3.5, 250000, 180000, 1.5, 0.04, 1.47, 73.25, 'seed-prior-405cea65918cc36a93c6980942e029b6a82f0973d3acdcd67a46f394bd4f6ed9');
+INSERT INTO item_history (item_id, captured_at, buy_order_price, sell_offer_price, buy_volume, sell_volume, spread, tax_amount, profit_per_flip, roi_percent, state_hash) VALUES ('SUPER_COMPACTOR_3000', 1791712800, 350000.0, 420000.0, 120, 95, 70000.0, 4200.0, 65800.0, 18.8, 'seed-prior-2f8da4dcf7fa9e88645d30bc57002fc0aedc23c88a59e59f2b7ea9d898032409');
+INSERT INTO item_history (item_id, captured_at, buy_order_price, sell_offer_price, buy_volume, sell_volume, spread, tax_amount, profit_per_flip, roi_percent, state_hash) VALUES ('UNPROFITABLE_ITEM', 1791712800, 100.0, 100.0, 500, 400, 0.0, 1.0, -1.0, -1.0, 'seed-prior-b63ac4d83a2dc70623b093c0b78da7274a777eeeb33ecb844ce26b26d8b6b389');
+INSERT INTO item_history (item_id, captured_at, buy_order_price, sell_offer_price, buy_volume, sell_volume, spread, tax_amount, profit_per_flip, roi_percent, state_hash) VALUES ('enchanted_diamond', 1791712800, 1255.2999999999952, 1314.6000000000004, 51924, 24978, 59.3, 13.15, 46.15, 3.68, 'seed-prior-030b7aea61dd666d0d7b109d92015e85bad521c4ca9973c1e6367b8b427cab69');
+INSERT INTO item_history (item_id, captured_at, buy_order_price, sell_offer_price, buy_volume, sell_volume, spread, tax_amount, profit_per_flip, roi_percent, state_hash) VALUES ('mite_gel', 1791712800, 1903.0999999999963, 2000.0, 8222, 4669, 96.9, 20.0, 76.9, 4.04, 'seed-prior-a8e46c76b0d5e03c5a75e7646eb609b1318cebc58868c0f7bdb45fc2a0757718');
+INSERT INTO item_history (item_id, captured_at, buy_order_price, sell_offer_price, buy_volume, sell_volume, spread, tax_amount, profit_per_flip, roi_percent, state_hash) VALUES ('wheat', 1791712800, 0.8, 3.4, 42230, 5955, 2.6, 0.03, 2.57, 320.75, 'seed-prior-b885e51a3d74adf2a63ecee62e643e4ad5c6335d3243d464b4f498b2646f4fab');
+
+INSERT INTO favorites (item_id, created_at) VALUES ('enchanted_diamond', 1791720000);
+INSERT INTO favorites (item_id, created_at) VALUES ('wheat', 1791720001);

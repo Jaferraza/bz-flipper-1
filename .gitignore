@@ -1,0 +1,39 @@
+# Environment
+.env
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Cloudflare / Node
+node_modules/
+.wrangler/
+dist/
+.pytest-tmp/
+.tmp/
+
+# Agent skills bundle (40 MB, 1900+ vendored files from cloudflare/skills,
+# documented in cloudflare-setup.md). Regenerable; not project source.
+.agents/
+
+# Database
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+!data/.gitkeep
+
+# Testing & Coverage
+.pytest_cache/
+pytest-of-*/
+.coverage
+htmlcov/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
