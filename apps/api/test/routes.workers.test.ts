@@ -124,6 +124,20 @@ describe('read routes once authenticated', () => {
     }
   });
 
+  it('honours the budget_cap filter', async () => {
+    const unconstrained = await worker.fetch(authedRequest('/api/market', cookie), testEnv);
+    const unconstrainedBody = (await unconstrained.json()) as { items: { itemId: string }[] };
+    const allIds = unconstrainedBody.items.map((i) => i.itemId);
+    expect(allIds).toContain('SUPER_COMPACTOR_3000');
+
+    // SUPER_COMPACTOR_3000 requires 1,750,000 budget; capping at 10,000 must exclude it
+    const capped = await worker.fetch(authedRequest('/api/market?budget_cap=10000', cookie), testEnv);
+    const cappedBody = (await capped.json()) as { items: { itemId: string }[] };
+    const cappedIds = cappedBody.items.map((i) => i.itemId);
+    expect(cappedIds).not.toContain('SUPER_COMPACTOR_3000');
+    expect(cappedIds).toContain('wheat');
+  });
+
   it('returns an ETag and a 304 on a matching If-None-Match', async () => {
     const first = await worker.fetch(authedRequest('/api/market', cookie), testEnv);
     const etag = first.headers.get('ETag');

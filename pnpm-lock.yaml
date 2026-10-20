@@ -11,6 +11,9 @@ importers:
       typescript:
         specifier: 5.9.3
         version: 5.9.3
+      wrangler:
+        specifier: 4.149.0
+        version: 4.149.0(@cloudflare/workers-types@5.20261011.1)(@types/node@24.10.1)
 
   apps/api:
     dependencies:

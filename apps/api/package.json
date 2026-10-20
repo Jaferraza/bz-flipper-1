@@ -13,8 +13,8 @@
     "test:workers": "vitest run --project workers",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
     "types": "wrangler types",
-    "migrate:local": "wrangler d1 migrations apply bz-flip --local",
-    "migrate:remote": "wrangler d1 migrations apply bz-flip --remote"
+    "migrate:local": "wrangler d1 migrations apply bz-flip-db --local",
+    "migrate:remote": "wrangler d1 migrations apply bz-flip-db --remote"
   },
   "dependencies": {
     "big.js": "7.0.1"

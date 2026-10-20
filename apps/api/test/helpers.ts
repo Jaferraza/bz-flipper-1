@@ -52,10 +52,21 @@ export async function prepareDatabase(): Promise<void> {
   migrated = true;
 }
 
-/** Run the whole seed file. */
+/** Run the whole seed file and backfill derived budget columns for test fixtures. */
 export async function seedDatabase(): Promise<void> {
   await prepareDatabase();
   await execSql(SEED_SQL);
+  await execSql(`
+    UPDATE item_state SET candidate_quantity = CASE
+        WHEN best_buy_quantity > 0 AND best_sell_quantity > 0 THEN MIN(best_buy_quantity, best_sell_quantity)
+        WHEN best_buy_quantity > 0 THEN best_buy_quantity
+        ELSE NULL
+      END
+    WHERE buy_order_price IS NOT NULL AND sell_offer_price IS NOT NULL;
+
+    UPDATE item_state SET required_budget = ROUND(buy_order_price * candidate_quantity, 2)
+    WHERE candidate_quantity IS NOT NULL;
+  `);
 }
 
 /**
@@ -76,7 +87,11 @@ export async function execSql(sql: string): Promise<void> {
     .filter((statement) => statement !== '');
 
   for (const statement of statements) {
-    await testEnv.DB.prepare(statement).run();
+    try {
+      await testEnv.DB.prepare(statement).run();
+    } catch (error) {
+      if (!/duplicate column name/i.test(String(error))) throw error;
+    }
   }
 }
 

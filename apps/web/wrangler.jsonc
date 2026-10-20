@@ -1,0 +1,9 @@
+{
+  "name": "bz-flip-web",
+  "pages_build_output_dir": "./public",
+  "compatibility_date": "2026-10-11",
+  "services": [{ "binding": "BACKEND", "service": "bz-flip-api" }],
+  "env": {
+    "preview": { "services": [{ "binding": "BACKEND", "service": "bz-flip-api" }] }
+  }
+}

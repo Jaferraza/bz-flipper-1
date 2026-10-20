@@ -17,10 +17,11 @@
     "typecheck": "pnpm -r typecheck",
     "dev:api": "pnpm --filter bz-flip-api dev",
     "dev:web": "pnpm --filter bz-flip-web dev",
-    "deploy:api": "pnpm --filter bz-flip-api deploy",
-    "deploy:web": "pnpm --filter bz-flip-web deploy"
+    "deploy:api": "pnpm --filter bz-flip-api run deploy",
+    "deploy:web": "pnpm --filter bz-flip-web run deploy"
   },
   "devDependencies": {
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "wrangler": "4.149.0"
   }
 }

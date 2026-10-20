@@ -176,8 +176,17 @@
       } else if (res.status === 429) {
         el.loginError.textContent = "Too many failed attempts. Please wait before retrying.";
         el.loginError.classList.remove("is-hidden");
-      } else {
+      } else if (res.status === 401) {
         el.loginError.textContent = "Invalid password. Access denied.";
+        el.loginError.classList.remove("is-hidden");
+      } else if (res.status === 503) {
+        el.loginError.textContent = "Login is unavailable: server is missing SITE_PASSWORD or SESSION_SECRET.";
+        el.loginError.classList.remove("is-hidden");
+      } else if (res.status === 502) {
+        el.loginError.textContent = "Backend unreachable (service binding problem).";
+        el.loginError.classList.remove("is-hidden");
+      } else {
+        el.loginError.textContent = `Unexpected response (HTTP ${res.status}).`;
         el.loginError.classList.remove("is-hidden");
       }
     } catch (err) {
@@ -345,9 +354,18 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ itemId: itemId, isFavorite: isNowFav }),
       });
-      if (res.status === 401) handleUnauthorized();
+      if (res.status === 401) {
+        handleUnauthorized();
+      } else if (!res.ok) {
+        if (isNowFav) state.favorites.delete(itemId); else state.favorites.add(itemId);
+        saveFavorites();
+        render();
+      }
     } catch (e) {
       console.warn("Could not sync favorite to server", e);
+      if (isNowFav) state.favorites.delete(itemId); else state.favorites.add(itemId);
+      saveFavorites();
+      render();
     }
   }
 
@@ -470,7 +488,7 @@
         el.appSubtitle.textContent = `Continuous Rotation (~${hrs}h cycle, favorites prioritized)`;
       }
 
-      if (s.totalItems !== undefined && s.totalItems !== state.items.length) {
+      if (s.warmup) {
         fetchMarketData();
       }
     } catch (e) {
@@ -571,16 +589,15 @@
       return span;
     }
 
+    const hasPct = priceChangePercent !== null && priceChangePercent !== undefined;
+    const pctStr = hasPct ? ` (${priceChangePercent > 0 ? "+" : ""}${priceChangePercent}%)` : "";
+
     if (priceChange > 0) {
       span.className = "diff-positive";
-      span.textContent = showPercent
-        ? `+${formatCoin(priceChange)} (+${priceChangePercent}%)`
-        : `+${formatCoin(priceChange)}`;
+      span.textContent = `+${formatCoin(priceChange)}${showPercent ? pctStr : ""}`;
     } else if (priceChange < 0) {
       span.className = "diff-negative";
-      span.textContent = showPercent
-        ? `${formatCoin(priceChange)} (${priceChangePercent}%)`
-        : `${formatCoin(priceChange)}`;
+      span.textContent = `${formatCoin(priceChange)}${showPercent ? pctStr : ""}`;
     } else {
       span.className = "diff-neutral";
       span.textContent = showPercent ? "0.0 (0%)" : "0.0";
@@ -736,7 +753,16 @@
 
       const profitBadge = document.createElement("span");
       profitBadge.className = "profit-badge";
-      profitBadge.textContent = `+${formatCoin(item.profitPerFlip)}`;
+      const coinStr = formatCoin(item.profitPerFlip);
+      if (item.profitPerFlip !== null && item.profitPerFlip > 0) {
+        profitBadge.textContent = `+${coinStr}`;
+      } else if (item.profitPerFlip !== null && item.profitPerFlip < 0) {
+        profitBadge.textContent = coinStr;
+        profitBadge.style.color = "var(--loss-color)";
+        profitBadge.style.background = "var(--loss-bg)";
+      } else {
+        profitBadge.textContent = coinStr;
+      }
 
       cardTop.appendChild(titleGroup);
       cardTop.appendChild(profitBadge);
@@ -1066,11 +1092,18 @@
             c.itemId.toLowerCase() === raw.toLowerCase() ||
             c.displayName.toLowerCase() === raw.toLowerCase()
         );
-        const targetId = match ? match.itemId : raw;
-        await toggleFavorite(targetId);
+        if (!match) {
+          if (el.queueProgressDisplay) {
+            el.queueProgressDisplay.textContent = `Unknown item: ${raw}`;
+          }
+          return;
+        }
+        if (!state.favorites.has(match.itemId)) {
+          await toggleFavorite(match.itemId);
+        }
         el.catalogInput.value = "";
         if (el.queueProgressDisplay) {
-          el.queueProgressDisplay.textContent = `★ Starred ${targetId}`;
+          el.queueProgressDisplay.textContent = `★ Starred ${match.displayName || match.itemId}`;
         }
         fetchMarketData();
       });

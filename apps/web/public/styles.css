@@ -596,7 +596,7 @@ body {
    ========================================================================== */
 
 .cards-container {
-  display: flex;
+  display: none;
   flex-direction: column;
   gap: 12px;
 }
@@ -999,7 +999,6 @@ body {
   border: 1px solid var(--loss-color);
   padding: 8px 12px;
   border-radius: var(--radius-sm);
-  display: none;
 }
 
 /* Utility hide/show without inline style */

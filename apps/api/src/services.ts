@@ -360,7 +360,7 @@ export async function getHistorySeries(
   const { store, now, snapshotRetentionDays } = context;
   const windowSeconds = HISTORY_WINDOWS[window] ?? DEFAULT_HISTORY_SECONDS;
   const floor = retentionFloor(now, snapshotRetentionDays);
-  const cutoff = Math.min(now - windowSeconds, floor);
+  const cutoff = Math.max(now - windowSeconds, floor);
   const rows = await store.historyForItem(itemId, cutoff);
   return { itemId, window, points: rows.map(toHistoryPoint) };
 }

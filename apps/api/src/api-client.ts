@@ -57,10 +57,10 @@ const USER_AGENT = 'CraftersMC-Bazaar-Flip-Dashboard/1.0';
 export class CraftersMcClient {
   private readonly baseUrl: string;
   private readonly fetchImpl: typeof fetch;
-
   constructor(private readonly options: ApiClientOptions) {
     this.baseUrl = options.baseUrl.replace(/\/+$/, '');
-    this.fetchImpl = options.fetchImpl ?? fetch;
+    const rawFetch = options.fetchImpl ?? fetch;
+    this.fetchImpl = (input, init) => rawFetch(input, init);
   }
 
   /** True when a credential is configured; without one, never call upstream. */
@@ -96,10 +96,9 @@ export class CraftersMcClient {
         signal: AbortSignal.timeout(this.options.timeoutSeconds * 1000),
       });
     } catch (error) {
-      // Timeouts and DNS/TLS failures both land here; the tick treats them the
-      // same way (a failure for that item, retried next cycle).
-      const reason = error instanceof Error ? error.name : 'unknown';
-      throw new UpstreamError(`Network error accessing ${url} (${reason})`, 'network');
+      console.error('Upstream fetch failed for', url, error);
+      const msg = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
+      throw new UpstreamError(`Network error accessing ${url} (${msg})`, 'network');
     }
 
     if (response.status === 429) {

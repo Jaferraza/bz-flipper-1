@@ -9,7 +9,7 @@
   // the D1 databases (`wrangler d1 create bz-flip`) and pastes the ids in.
   // `wrangler d1 migrations apply --local` works before then.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "bz-flip",
+  "name": "bz-flip-api",
   "main": "src/index.ts",
   "compatibility_date": "2026-10-11",
   "compatibility_flags": [
@@ -33,7 +33,7 @@
       "* * * * *"
     ]
   },
-  "secrets": {
+  "vars": {
     "CRAFTERSMC_API_BASE_URL": "https://api.craftersmc.net",
     "CRAFTERSMC_API_KEY_HEADER": "X-API-Key",
     // Local development only. Production and staging set this with

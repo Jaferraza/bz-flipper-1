@@ -41,6 +41,8 @@ export interface ItemStateRow {
   roi_percent: number | null;
   best_buy_quantity: number | null;
   best_sell_quantity: number | null;
+  candidate_quantity: number | null;
+  required_budget: number | null;
   state_hash: string | null;
   last_success_at: number | null;
   last_attempt_at: number | null;
@@ -83,6 +85,7 @@ const ITEM_STATE_SELECT = `
     s.buy_order_price, s.sell_offer_price, s.buy_volume, s.sell_volume,
     s.weekly_average_price, s.spread, s.tax_amount, s.profit_per_flip,
     s.roi_percent, s.best_buy_quantity, s.best_sell_quantity,
+    s.candidate_quantity, s.required_budget,
     s.state_hash, s.last_success_at, s.last_attempt_at,
     s.status, s.consecutive_failures, s.priority
   FROM item_state s
@@ -517,6 +520,7 @@ export class Store {
              buy_volume = ?, sell_volume = ?, weekly_average_price = ?,
              spread = ?, tax_amount = ?, profit_per_flip = ?, roi_percent = ?,
              best_buy_quantity = ?, best_sell_quantity = ?,
+             candidate_quantity = ?, required_budget = ?,
              state_hash = ?, last_success_at = ?, last_attempt_at = ?,
              status = 'ok', consecutive_failures = 0, last_error = NULL, priority = 0
            WHERE item_id = ?`,
@@ -533,6 +537,8 @@ export class Store {
           state.roiPercent,
           state.bestBuyQuantity,
           state.bestSellQuantity,
+          state.candidateQuantity,
+          state.requiredBudget,
           stateHash,
           now,
           now,
@@ -726,8 +732,8 @@ export function rowToState(row: ItemStateRow, staleAfter = 0, now = Math.floor(D
     // Not persisted: the Flask app never stored it either (it was always null
     // unless the opt-in heuristic ran, which stays off).
     profitPerHour: null,
-    candidateQuantity: null,
-    requiredBudget: null,
+    candidateQuantity: row.candidate_quantity,
+    requiredBudget: row.required_budget,
     stateHash: row.state_hash ?? '',
     lastUpdated,
     stale,
